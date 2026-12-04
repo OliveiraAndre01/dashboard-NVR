@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Correções — CFTV e Analíticos de Vídeo</title>
+<style>
+/* Design: painel técnico denso, azul institucional dos relatórios Word, system-ui, KPIs no topo,
+   filtros em cartão, tabela densa com miniaturas antes/depois e modal de evidência. Tokens claro/escuro. */
+:root{--bg:#f4f6fa;--surface:#fff;--surface-2:#eef2f8;--line:#d7dee9;--ink:#1b2330;--ink-2:#5a6577;--ink-3:#8793a5;
+--brand:#1f3864;--brand-2:#2f5496;--brand-ink:#fff;--crit:#c00000;--alta:#c55a11;--media:#bf8f00;--baixa:#2f5496;
+--conf:#2e7d32;--pend:#c0504d;--and:#c58a11;--res:#2e7d32;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--surface:#161d28;--surface-2:#1d2633;--line:#2b3645;--ink:#e8edf5;
+--ink-2:#a3b0c2;--ink-3:#7b8798;--brand:#7aa2e3;--brand-2:#9bb8ec;--brand-ink:#0f141c;--crit:#ff6b6b;--alta:#f0984e;
+--media:#e0bb4a;--baixa:#8fb0f0;--conf:#6cc070;--pend:#ff8585;--and:#e6b04f;--res:#6cc070;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:var(--brand-ink);padding:18px 20px 16px}
+.top h1{font-size:19px}.top p{margin:4px 0 0;font-size:13px;opacity:.82}
+.net{margin:10px 0 0;border-radius:9px;padding:9px 12px;font-size:12.5px;border:1px solid}
+.net.ok{background:rgba(46,125,50,.1);border-color:var(--conf);color:var(--conf)}
+.net.warn{background:rgba(191,143,0,.12);border-color:var(--media);color:var(--media)}
+</style>
+<header class="top"><div class="wrap">
+<h1>Painel de Correções — CFTV e Analíticos de Vídeo</h1>
+<p>Consolidado das campanhas de validação noturna de 16, 17 e 18–19/11/2026 · Unidades PIR, Origem, Anambé, FU, SMC/CSMC e pontos de nomenclatura genérica</p>
+</div></header>
+<div class="wrap"><div class="net warn" id="net">Conectando ao armazenamento compartilhado…</div></div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin:12px 0 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow)}
+.kpi .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);font-weight:600}
+.kpi .val{font-size:25px;font-weight:700;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11px;color:var(--ink-3);margin-top:1px}
+.kpi.pend .val{color:var(--pend)}.kpi.and .val{color:var(--and)}.kpi.res .val{color:var(--res)}
+.kpi.gap .val{color:var(--crit)}
+.prog{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;box-shadow:var(--shadow)}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
+.prog b{color:var(--ink);font-size:14px}
+.bar{height:9px;border-radius:5px;background:var(--surface-2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .b-res{background:var(--res)}.bar .b-and{background:var(--and)}
+</style>
+<div class="wrap">
+  <section class="kpis">
+    <div class="kpi"><div class="lab">Câmeras</div><div class="val" id="k-cam">—</div><div class="sub" id="k-cam-s">no escopo</div></div>
+    <div class="kpi"><div class="lab">Correções</div><div class="val" id="k-tot">—</div><div class="sub">no filtro atual</div></div>
+    <div class="kpi pend"><div class="lab">Pendentes</div><div class="val" id="k-pend">—</div><div class="sub" id="k-pend-s">—</div></div>
+    <div class="kpi and"><div class="lab">Em andamento</div><div class="val" id="k-and">—</div><div class="sub" id="k-and-s">—</div></div>
+    <div class="kpi res"><div class="lab">Resolvidas</div><div class="val" id="k-res">—</div><div class="sub" id="k-res-s">—</div></div>
+    <div class="kpi"><div class="lab">Antes + depois</div><div class="val" id="k-ev">—</div><div class="sub">com as duas evidências</div></div>
+    <div class="kpi gap"><div class="lab">Resolvidas s/ prova</div><div class="val" id="k-gap">—</div><div class="sub">faltam prints</div></div>
+  </section>
+  <div class="prog">
+    <div class="row"><span>Progresso geral</span><b id="p-txt">—</b></div>
+    <div class="bar"><i class="b-res" id="p-res" style="width:0"></i><i class="b-and" id="p-and" style="width:0"></i></div>
+  </div>
+</div>
+
+<style>
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld label{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);font-weight:600}
+.fld select,.fld input{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:126px}
+.fld.grow{flex:1 1 190px}.fld.grow input{width:100%;min-width:0}
+.btn{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:550}
+.btn:hover{border-color:var(--brand-2)}.btn.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12px;font-weight:550;color:var(--ink-2)}
+.chip:hover{border-color:var(--brand-2)}.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+</style>
+<div class="wrap"><section class="filters">
+  <div class="frow">
+    <div class="fld grow"><label>Buscar</label><input id="f-q" type="search" placeholder="ponto, correção, responsável, observação…"></div>
+    <div class="fld"><label>Unidade</label><select id="f-un"></select></div>
+    <div class="fld"><label>Criticidade</label><select id="f-cr"></select></div>
+    <div class="fld"><label>Tipo</label><select id="f-tp"></select></div>
+    <div class="fld"><label>Status</label><select id="f-st"></select></div>
+    <div class="fld"><label>Campanha</label><select id="f-cp"></select></div>
+    <div class="fld"><label>&nbsp;</label><button class="btn" id="b-clear">Limpar</button></div>
+    <div class="fld"><label>&nbsp;</label><button class="btn pri" id="b-csv">Copiar CSV</button></div>
+  </div>
+  <div class="chips">
+    <span class="chip" data-q="pend">Só pendentes</span>
+    <span class="chip" data-q="urg">Crítica + Alta pendentes</span>
+    <span class="chip" data-q="gap">Resolvidas sem evidência</span>
+    <span class="chip" data-q="semev">Sem nenhum print</span>
+    <span class="chip" data-q="fw">Só firmware</span>
+    <span class="chip" data-q="nofw">Exceto firmware</span>
+    <span class="chip" data-q="reinc">Reincidentes / retestes</span>
+    <span class="chip" data-q="campo">Ação de campo</span>
+  </div>
+</section></div>
+
+<style>
+.byunit{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:8px;margin-top:12px}
+.uc{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;box-shadow:var(--shadow);cursor:pointer}
+.uc:hover{border-color:var(--brand-2)}
+.uc .un{font-weight:650;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.uc .un span{color:var(--ink-3);font-weight:500;font-variant-numeric:tabular-nums}
+.uc .bar{height:6px;margin-top:7px}.uc .mini{font-size:11px;color:var(--ink-2);margin-top:5px;font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap"><section class="byunit" id="byunit"></section></div>
+
+<style>
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:12px 0 28px;box-shadow:var(--shadow);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1100px}
+thead th{position:sticky;top:0;z-index:2;background:var(--brand);color:var(--brand-ink);text-align:left;font-size:11px;
+text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;white-space:nowrap}
+tbody td{border-top:1px solid var(--line);padding:7px 10px;vertical-align:middle}
+tbody tr:hover{background:var(--surface-2)}tbody tr.done td:nth-child(-n+5){opacity:.6}
+.pt{font-weight:650;white-space:nowrap}.pt small{display:block;font-weight:450;color:var(--ink-3);font-size:11px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap;border:1px solid}
+.t-Crítica{color:var(--crit);border-color:var(--crit)}.t-Alta{color:var(--alta);border-color:var(--alta)}
+.t-Média{color:var(--media);border-color:var(--media)}.t-Baixa{color:var(--baixa);border-color:var(--baixa)}
+.t-Conforme{color:var(--conf);border-color:var(--conf)}.t-Observação{color:var(--media);border-color:var(--media)}
+.tp{font-size:12px;color:var(--ink-2);white-space:nowrap}.desc{min-width:280px;font-size:13px}
+.flag{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--crit);color:#fff;vertical-align:middle}
+.sp{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.sp-p{color:var(--pend);background:rgba(192,80,77,.12)}.sp-a{color:var(--and);background:rgba(197,138,17,.14)}
+.sp-r{color:var(--res);background:rgba(46,125,50,.13)}
+.ev{display:flex;gap:4px;align-items:center}
+.ev img{width:46px;height:28px;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block;background:var(--surface-2)}
+.ev .ph{width:46px;height:28px;border-radius:4px;border:1px dashed var(--line);display:grid;place-items:center;font-size:9px;color:var(--ink-3)}
+.ev .warn{color:var(--crit);font-size:15px;line-height:1}
+.empty{padding:36px;text-align:center;color:var(--ink-3)}
+.foot{color:var(--ink-3);font-size:12px;padding:0 0 30px;line-height:1.6}
+</style>
+<div class="wrap">
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Ponto</th><th>Unidade</th><th>Criticidade</th><th>Tipo</th><th>Correção a executar</th>
+      <th>Status</th><th>Responsável</th><th>Antes / Depois</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>Nenhum item corresponde aos filtros.</div>
+  </div>
+  <p class="foot">Fonte: Relatórios de Teste Noturno de 16/11, 17/11 e 18–19/11 de 2026. A verificação de firmware é padrão e aplica-se às 52 câmeras, independentemente do resultado do analítico.<br>
+  Status, responsáveis, observações e prints ficam no armazenamento compartilhado do artefato: todos que abrem o link com permissão de edição veem o mesmo conteúdo.</p>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,15,22,.62);display:none;z-index:50;padding:18px;overflow:auto}
+.ov.on{display:block}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:1120px;margin:0 auto;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.md .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--surface);border-radius:12px 12px 0 0;z-index:2}
+.md .hd h2{font-size:16px}.md .hd .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.x{background:none;border:1px solid var(--line);border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:17px;line-height:1;color:var(--ink-2);flex:none}
+.md .bd{padding:16px 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.pair{grid-template-columns:1fr}}
+.slot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.slot .sh{padding:8px 11px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot.a .sh{background:rgba(192,80,77,.14);color:var(--pend)}.slot.b .sh{background:rgba(46,125,50,.14);color:var(--res)}
+.drop{min-height:210px;display:grid;place-items:center;padding:14px;text-align:center;cursor:pointer;background:var(--surface)}
+.drop.over{outline:2px dashed var(--brand-2);outline-offset:-6px}
+.drop p{margin:0;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+.drop img{max-width:100%;max-height:320px;border-radius:6px;display:block}
+.slot .sf{padding:7px 11px;font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:32px}
+.slot .sf a{color:var(--brand-2)}
+.lnk{background:none;border:none;color:var(--crit);cursor:pointer;font-size:11px;padding:0;text-decoration:underline}
+.flds{display:grid;grid-template-columns:170px 1fr;gap:10px;margin-top:14px;align-items:start}
+@media(max-width:720px){.flds{grid-template-columns:1fr}}
+.flds label{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);font-weight:600;padding-top:9px}
+.flds select,.flds input,.flds textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+.flds textarea{min-height:62px;resize:vertical}
+.hist{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.hist h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.hist ol{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--ink-2)}
+.hist li{padding:4px 0;border-bottom:1px solid var(--line)}
+.hist li b{color:var(--ink);font-weight:600}.hist .when{color:var(--ink-3);font-size:11px}
+.saving{font-size:11.5px;color:var(--ink-3);padding:0 18px 14px}
+</style>
+<div class="ov" id="ov"><div class="md">
+  <div class="hd"><div><h2 id="m-t">—</h2><div class="m" id="m-m">—</div></div><button class="x" id="m-x">×</button></div>
+  <div class="bd">
+    <div class="pair">
+      <div class="slot a"><div class="sh"><span>Antes — como estava</span><span id="m-a-d"></span></div>
+        <div class="drop" id="m-a"><p><b>Clique, arraste</b> ou cole com <b>Ctrl+V</b><br>JPEG ou PNG</p></div>
+        <div class="sf" id="m-a-f"></div></div>
+      <div class="slot b"><div class="sh"><span>Depois — como ficou</span><span id="m-b-d"></span></div>
+        <div class="drop" id="m-b"><p><b>Clique, arraste</b> ou cole com <b>Ctrl+V</b><br>JPEG ou PNG</p></div>
+        <div class="sf" id="m-b-f"></div></div>
+    </div>
+    <div class="flds">
+      <label for="m-st">Status</label><select id="m-st"><option>Pendente</option><option>Em andamento</option><option>Resolvido</option></select>
+      <label for="m-rs">Responsável</label><input id="m-rs" placeholder="quem executou">
+      <label for="m-ob">O que foi modificado</label><textarea id="m-ob" placeholder="parâmetros alterados, versão de firmware aplicada, intervenção feita em campo…"></textarea>
+    </div>
+    <div class="hist"><h3>Histórico de alterações</h3><ol id="m-h"></ol></div>
+  </div>
+  <div class="saving" id="m-s"></div>
+</div></div>
+
+<script>
+const CAMS=[
+{p:"PIR-146",u:"PIR",c:"Alta",cp:["16/11"],f:[["Luz de fundo","Ajustar HLC/WDR — ofuscamento por faróis de veículos"],["Sensibilidade","Aumentar sensibilidade noturna para humano e veículo"],["Qualidade de imagem","Melhorar qualidade de imagem noturna"],["Configuração do analítico","Ampliar cerca virtual para cobrir toda a área do ponto"]]},
+{p:"PIR-15",u:"PIR",c:"Média",cp:["17/11"],f:[["Limpeza de lente","Limpeza de lente"]]},
+{p:"PIR-024",u:"PIR",c:"Conforme",cp:["17/11"],f:[]},
+{p:"PIR-076",u:"PIR",c:"Conforme",cp:["17/11"],f:[]},
+{p:"PIR-083",u:"PIR",c:"Média",cp:["17/11"],f:[["Limpeza de lente","Limpeza de lente — cena com véu esbranquiçado e perda de contraste"]]},
+{p:"PIR-141",u:"PIR",c:"Alta",cp:["17/11"],f:[["Configuração do analítico","Verificar configuração do analítico"],["Obstrução física","Poda da árvore que obstrui o campo de visão e reflete o IR"],["Qualidade de imagem","Melhorar qualidade de imagem noturna"]]},
+{p:"PIR-0158",u:"PIR",c:"Alta",cp:["17/11"],f:[["Configuração do analítico","Reconfigurar e revalidar o analítico — não operacional"],["Qualidade de imagem","Melhorar qualidade de imagem noturna"]]},
+{p:"PIR-159",u:"PIR",c:"Média",cp:["17/11"],f:[["Sensibilidade","Refinar nível de sensibilidade do analítico"]]},
+{p:"PIR-181",u:"PIR",c:"Conforme",cp:["17/11"],f:[]},
+{p:"PIR-182",u:"PIR",c:"Alta",cp:["17/11"],f:[["Alarme luz/áudio","Verificar configuração do alarme — luz e áudio não acionam no local"],["Luz de fundo","Verificar parametrização de luz de fundo"]]},
+{p:"PIR-188",u:"PIR",c:"Alta",cp:["17/11"],f:[["Iluminação do ponto","Melhorar iluminação do ponto"],["Sensibilidade","Revalidar analítico após melhoria — lentidão na detecção do alvo"]]},
+{p:"PIR-198",u:"PIR",c:"Conforme",cp:["17/11"],f:[]},
+{p:"PIR-0204",u:"PIR",c:"Média",cp:["17/11"],f:[["Qualidade de imagem","Verificar melhorias na qualidade de imagem"]]},
+{p:"PIR-208",u:"PIR",c:"Conforme",cp:["17/11"],f:[]},
+{p:"PIR-262-CAM1",u:"PIR",c:"Média",cp:["17/11"],f:[["Limpeza de lente","Limpeza da câmera e remoção da obstrução próxima à lente"]]},
+{p:"PIR-262-CAM2",u:"PIR",c:"Crítica",cp:["17/11"],f:[["Obstrução física","Remover animal/obstrução sobre a lente — ponto inoperante"],["Diagnóstico","Validar imagem e analítico após a intervenção"]]},
+{p:"ORGM-003",u:"Origem",c:"Observação",cp:["16/11","17/11"],re:1,f:[["Diagnóstico","Confirmar ação corretiva do desligamento após alarme; sem registro, extrair log e analisar alimentação"]]},
+{p:"ORGM-19",u:"Origem",c:"Conforme",cp:["17/11"],f:[]},
+{p:"ORGM-023",u:"Origem",c:"Média",cp:["17/11"],f:[["Limpeza de lente","Limpeza da lente — forte espalhamento de luz na cena"]]},
+{p:"ORGM-029",u:"Origem",c:"Crítica",cp:["17/11"],f:[["Configuração do analítico","Reativar eventos/alarmes do analítico — nenhum alarme funcional"],["Diagnóstico","Restabelecer o main stream e revalidar o analítico"]]},
+{p:"ANB-0013",u:"Anambé",c:"Alta",cp:["16/11","18-19/11"],re:1,reg:1,f:[["Configuração do analítico","Restabelecer analítico — inoperante em 18/11"],["Qualidade de imagem","Verificar qualidade da imagem"],["Diagnóstico","Levantar histórico de configuração e firmware desde 16/11 — regressão"]]},
+{p:"ANB-014",u:"Anambé",c:"Alta",cp:["16/11","18-19/11"],re:1,f:[["Posicionamento","Confirmar execução do reposicionamento da cerca virtual"],["Sensibilidade","Ajustar sensibilidade para reduzir o delay de detecção"],["Qualidade de imagem","Revisar parâmetros de imagem noturna"]]},
+{p:"CAM-ANB-004",u:"Anambé",c:"Alta",cp:["18-19/11"],f:[["Configuração do analítico","Restabelecer analítico — inoperante"],["Limpeza de lente","Limpeza da lente"],["Qualidade de imagem","Melhorias na qualidade da imagem noturna"]]},
+{p:"CAM-ANB-0016",u:"Anambé",c:"Conforme",cp:["16/11","18-19/11"],re:1,f:[["Diagnóstico","Confirmar anotação técnica do reteste e encerrar ou manter a pendência de 16/11"]]},
+{p:"FU-017",u:"FU",c:"Baixa",cp:["18-19/11"],f:[["Sensibilidade","Pequeno ajuste na sensibilidade da detecção"]]},
+{p:"FU-020",u:"FU",c:"Média",cp:["18-19/11"],f:[["Posicionamento","Reavaliar reposicionamento da câmera"]]},
+{p:"FU-55-CAM1",u:"FU",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"FU-068",u:"FU",c:"Média",cp:["18-19/11"],f:[["Alarme luz/áudio","Verificar áudio e luz do alarme"]]},
+{p:"FU-138",u:"FU",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"FU-144",u:"FU",c:"Média",cp:["18-19/11"],f:[["Sensibilidade","Ajustar nível de sensibilidade da detecção"]]},
+{p:"FU-150",u:"FU",c:"Alta",cp:["18-19/11"],f:[["Posicionamento","Reposicionar a câmera — não monitora nenhum maquinário"],["Configuração do analítico","Reconfigurar a cerca virtual após o reposicionamento"]]},
+{p:"FU-0168",u:"FU",c:"Baixa",cp:["18-19/11"],f:[["Sensibilidade","Pequeno aumento na sensibilidade de detecção"]]},
+{p:"SMC-033",u:"SMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"SMC-0043",u:"SMC",c:"Média",cp:["18-19/11"],f:[["Sensibilidade","Revisar sensibilidade do analítico"]]},
+{p:"CSMC-0013",u:"CSMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"CSMC-0014-CAM1",u:"CSMC",c:"Média",cp:["18-19/11"],f:[["Qualidade de imagem","Ajustes na qualidade de imagem — forte perda de contraste"]]},
+{p:"CSMC-0014-CAM02",u:"CSMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"CSMC-0016",u:"CSMC",c:"Média",cp:["18-19/11"],f:[["Qualidade de imagem","Ajustes na imagem — perda de contraste e artefatos"],["Configuração do analítico","Ajustes no analítico"]]},
+{p:"CSMC-0031-CAM1",u:"CSMC",c:"Alta",cp:["18-19/11"],f:[["Configuração do analítico","Restabelecer analítico — não operacional; comparar configuração com a CAM2 do mesmo ponto"]]},
+{p:"CSMC-0031-CAM2",u:"CSMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"CSMC-0035",u:"CSMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"CSMC-0038",u:"CSMC",c:"Conforme",cp:["18-19/11"],f:[]},
+{p:"CSMC-012",u:"CSMC",c:"Alta",cp:["18-19/11"],f:[["Alarme luz/áudio","Verificar armamento do áudio e da luz estroboscópica — não armaram no local"]]},
+{p:"Camera_02",s:"Lateral Direito",u:"Genérica",c:"Média",cp:["18-19/11"],f:[["Alarme luz/áudio","Verificar luz e áudio"],["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_03",s:"Fundos Direita",u:"Genérica",c:"Conforme",cp:["18-19/11"],f:[["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_04",s:"Fundo Esquerda",u:"Genérica",c:"Alta",cp:["18-19/11"],f:[["Limpeza de lente","Limpeza da lente em caráter urgente — véu acentuado em toda a cena"],["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_05",s:"Lateral Abrigo",u:"Genérica",c:"Conforme",cp:["18-19/11"],f:[["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_06",s:"Lateral Esquerda",u:"Genérica",c:"Conforme",cp:["18-19/11"],f:[["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_07",s:"Frente Esquerda",u:"Genérica",c:"Média",cp:["18-19/11"],f:[["Luz de fundo","Mitigar luz de fundo (HLC/WDR) — ofuscamento pelos refletores do ponto"],["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_08",u:"Genérica",c:"Média",cp:["18-19/11"],f:[["Luz de fundo","Mitigar luz de fundo (HLC/WDR) — estouro luminoso à direita da cena"],["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_09",s:"Portão",u:"Genérica",c:"Média",cp:["18-19/11"],f:[["Alarme luz/áudio","Verificar luz e áudio"],["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+{p:"Camera_10",s:"Fixa PTZ",u:"Genérica",c:"Conforme",cp:["18-19/11"],f:[["Nomenclatura","Incluir prefixo de unidade no VMS e padronizar OSD"]]},
+];
+const CAMPO=new Set(["Limpeza de lente","Obstrução física","Posicionamento","Iluminação do ponto","Alarme luz/áudio"]);
+const ITEMS=[];
+CAMS.forEach(c=>{
+  [["Firmware","Verificar e atualizar firmware, padronizando a versão do parque"]].concat(c.f).forEach((f,i)=>{
+    ITEMS.push({id:c.p.replace(/[^A-Za-z0-9_-]/g,"_")+"__"+i,p:c.p,s:c.s||"",u:c.u,c:c.c,cp:c.cp,tp:f[0],d:f[1],
+      re:!!c.re,reg:!!c.reg,campo:CAMPO.has(f[0])});
+  });
+});
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const ORD={"Crítica":0,"Alta":1,"Média":2,"Baixa":3,"Observação":4,"Conforme":5};
+const $=s=>document.querySelector(s), uniq=a=>[...new Set(a)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const blank={st:"Pendente",rs:"",ob:"",dt:"",a:null,b:null,h:[]};
+let DATA={}, DB=null, AS=null, ME="", chip="", cur=null, ready=false;
+
+/* ---------- armazenamento ---------- */
+const net=(cls,txt)=>{const n=$("#net");n.className="net "+cls;n.textContent=txt};
+function norm(snap){
+  const out={}, arr=Array.isArray(snap)?snap:(snap&&Array.isArray(snap.docs)?snap.docs:[]);
+  arr.forEach(d=>{const id=d.id||d._id||d.key, v=typeof d.data==="function"?d.data():(d.data||d);
+    if(id)out[id]=v});
+  return out;
+}
+const rec=id=>Object.assign({},blank,DATA[id]||{});
+async function put(id,o){
+  DATA[id]=o; paint();
+  if(!DB)return false;
+  try{ await DB.collection("itens").doc(id).set(o); return true }
+  catch(e){ net("warn","Não foi possível salvar: "+(e&&e.message||"erro")); return false }
+}
+function log(o,txt){ o.h=(o.h||[]).concat([{t:Date.now(),w:ME,a:txt}]).slice(-30); }
+(async()=>{
+  let t=setTimeout(()=>{if(!ready)net("warn","Armazenamento compartilhado indisponível nesta sessão — abra pelo link do artefato, logado, para salvar e anexar prints.")},10000);
+  try{
+    const U=await claude.use("user");
+    if(U){ try{ const m=typeof U.me==="function"?await U.me():null;
+      ME=(m&&(m.name||m.displayName||m.email))||""; }catch(e){} }
+    AS=await claude.use("assets");
+    DB=await claude.use("db");
+    if(!DB){clearTimeout(t);net("warn","Somente leitura: entre na sua conta Claude pelo link do artefato para registrar correções e anexar prints.");return}
+    DB.collection("itens").onSnapshot(s=>{ DATA=norm(s); ready=true; clearTimeout(t);
+      net("ok","Conectado"+(ME?" como "+ME:"")+" — alterações e prints são salvos para toda a equipe."+(AS?"":" (uploads indisponíveis neste acesso)"));
+      paint(); if(cur)openItem(cur,true); });
+  }catch(e){ clearTimeout(t); net("warn","Armazenamento indisponível: "+(e&&e.message||"erro")) }
+})();
+
+/* ---------- filtros ---------- */
+function fill(sel,vals,lab){sel.innerHTML='<option value="">'+lab+"</option>"+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
+fill($("#f-un"),uniq(ITEMS.map(i=>i.u)),"Todas");
+fill($("#f-cr"),Object.keys(ORD),"Todas");
+fill($("#f-tp"),uniq(ITEMS.map(i=>i.tp)).sort(),"Todos");
+fill($("#f-st"),["Pendente","Em andamento","Resolvido"],"Todos");
+fill($("#f-cp"),["16/11","17/11","18-19/11"],"Todas");
+function ok(i){
+  const q=$("#f-q").value.trim().toLowerCase(), r=rec(i.id);
+  if(q&&!(i.p+" "+i.s+" "+i.u+" "+i.tp+" "+i.d+" "+r.rs+" "+r.ob).toLowerCase().includes(q))return false;
+  if($("#f-un").value&&i.u!==$("#f-un").value)return false;
+  if($("#f-cr").value&&i.c!==$("#f-cr").value)return false;
+  if($("#f-tp").value&&i.tp!==$("#f-tp").value)return false;
+  if($("#f-st").value&&r.st!==$("#f-st").value)return false;
+  if($("#f-cp").value&&!i.cp.includes($("#f-cp").value))return false;
+  if(chip==="pend"&&r.st==="Resolvido")return false;
+  if(chip==="urg"&&!((i.c==="Crítica"||i.c==="Alta")&&r.st!=="Resolvido"))return false;
+  if(chip==="gap"&&!(r.st==="Resolvido"&&!(r.a&&r.b)))return false;
+  if(chip==="semev"&&(r.a||r.b))return false;
+  if(chip==="fw"&&i.tp!=="Firmware")return false;
+  if(chip==="nofw"&&i.tp==="Firmware")return false;
+  if(chip==="reinc"&&!i.re)return false;
+  if(chip==="campo"&&!i.campo)return false;
+  return true;
+}
+const SC={Pendente:"p","Em andamento":"a",Resolvido:"r"};
+function paint(){
+  const rows=ITEMS.filter(ok).sort((a,b)=>(ORD[a.c]-ORD[b.c])||a.u.localeCompare(b.u)||a.p.localeCompare(b.p,"pt",{numeric:true}));
+  const n={Pendente:0,"Em andamento":0,Resolvido:0}; let ev=0,gap=0;
+  rows.forEach(i=>{const r=rec(i.id);n[r.st]=(n[r.st]||0)+1;
+    if(r.a&&r.b)ev++; if(r.st==="Resolvido"&&!(r.a&&r.b))gap++});
+  const T=rows.length||1;
+  $("#k-cam").textContent=uniq(rows.map(i=>i.p)).length;
+  $("#k-cam-s").textContent=rows.length===ITEMS.length?"total no escopo":"no filtro atual";
+  $("#k-tot").textContent=rows.length;
+  $("#k-pend").textContent=n.Pendente;$("#k-pend-s").textContent=Math.round(n.Pendente/T*100)+"%";
+  $("#k-and").textContent=n["Em andamento"];$("#k-and-s").textContent=Math.round(n["Em andamento"]/T*100)+"%";
+  $("#k-res").textContent=n.Resolvido;$("#k-res-s").textContent=Math.round(n.Resolvido/T*100)+"%";
+  $("#k-ev").textContent=ev;$("#k-gap").textContent=gap;
+  $("#p-res").style.width=(n.Resolvido/T*100)+"%";$("#p-and").style.width=(n["Em andamento"]/T*100)+"%";
+  $("#p-txt").textContent=n.Resolvido+" de "+rows.length+" resolvidas ("+Math.round(n.Resolvido/T*100)+"%)";
+  $("#byunit").innerHTML=uniq(ITEMS.map(i=>i.u)).map(u=>{
+    const g=ITEMS.filter(i=>i.u===u),t=g.length,
+      r=g.filter(i=>rec(i.id).st==="Resolvido").length,a=g.filter(i=>rec(i.id).st==="Em andamento").length;
+    return `<div class="uc" data-un="${esc(u)}"><div class="un">${esc(u)} <span>${uniq(g.map(i=>i.p)).length} câm.</span></div>
+      <div class="bar"><i class="b-res" style="width:${r/t*100}%"></i><i class="b-and" style="width:${a/t*100}%"></i></div>
+      <div class="mini">${r}/${t} correções resolvidas</div></div>`}).join("");
+  const th=(x,lb)=>x?`<img loading="lazy" src="/_blob/${esc(x.id)}" alt="${lb}">`:`<div class="ph">${lb}</div>`;
+  $("#tb").innerHTML=rows.map(i=>{const r=rec(i.id);
+    return `<tr class="${r.st==="Resolvido"?"done":""}">
+      <td class="pt">${esc(i.p)}${i.reg?'<span class="flag">REGRESSÃO</span>':""}${i.s?`<small>${esc(i.s)}</small>`:""}</td>
+      <td>${esc(i.u)}</td><td><span class="tag t-${esc(i.c)}">${esc(i.c)}</span></td>
+      <td class="tp">${esc(i.tp)}</td><td class="desc">${esc(i.d)}</td>
+      <td><span class="sp sp-${SC[r.st]||"p"}">${esc(r.st)}</span>${r.dt?`<div class="mini" style="font-size:11px;color:var(--ink-3)">${esc(r.dt)}</div>`:""}</td>
+      <td>${esc(r.rs)||'<span style="color:var(--ink-3)">—</span>'}</td>
+      <td><div class="ev">${th(r.a,"antes")}${th(r.b,"depois")}${r.st==="Resolvido"&&!(r.a&&r.b)?'<span class="warn" title="Resolvida sem as duas evidências">!</span>':""}</div></td>
+      <td><button class="btn" data-open="${esc(i.id)}">Abrir</button></td></tr>`}).join("");
+  $("#empty").hidden=rows.length>0;
+}
+
+/* ---------- modal ---------- */
+function openItem(id,keep){
+  const i=BY[id]; if(!i)return; cur=id; const r=rec(id);
+  $("#m-t").textContent=i.p+(i.s?" — "+i.s:"")+"  ·  "+i.tp;
+  $("#m-m").textContent=i.u+" · criticidade "+i.c+" · campanha "+i.cp.join(" e ")+" · "+i.d;
+  const slot=(k,el,ft,dd)=>{const x=r[k];
+    $(el).innerHTML=x?`<img src="/_blob/${esc(x.id)}" alt="">`:`<p><b>Clique, arraste</b> ou cole com <b>Ctrl+V</b><br>JPEG ou PNG</p>`;
+    $(ft).innerHTML=x?`<a href="${"/_blob/"+esc(x.id)}" target="_blank" rel="noopener">abrir em tamanho real</a>
+      <button class="lnk" data-del="${k}">remover</button>`:"";
+    $(dd).textContent=x&&x.t?new Date(x.t).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
+  };
+  slot("a","#m-a","#m-a-f","#m-a-d"); slot("b","#m-b","#m-b-f","#m-b-d");
+  if(!keep||document.activeElement!==$("#m-st"))$("#m-st").value=r.st;
+  if(!keep||document.activeElement!==$("#m-rs"))$("#m-rs").value=r.rs;
+  if(!keep||document.activeElement!==$("#m-ob"))$("#m-ob").value=r.ob;
+  $("#m-h").innerHTML=(r.h||[]).slice().reverse().map(h=>
+    `<li><b>${esc(h.a)}</b>${h.w?" — "+esc(h.w):""}<div class="when">${new Date(h.t).toLocaleString("pt-BR")}</div></li>`).join("")
+    || '<li style="color:var(--ink-3);border:none">Sem alterações registradas.</li>';
+  $("#m-s").textContent = AS?"":"Upload de imagens indisponível neste acesso — é preciso permissão de edição no artefato.";
+  $("#ov").classList.add("on");
+}
+const close=()=>{$("#ov").classList.remove("on");cur=null};
+$("#m-x").onclick=close;
+$("#ov").addEventListener("click",e=>{if(e.target===$("#ov"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)close()});
+async function take(file,k){
+  if(!cur||!file)return;
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){$("#m-s").textContent="Envie um arquivo JPEG ou PNG.";return}
+  if(!AS){$("#m-s").textContent="Upload indisponível: é preciso permissão de edição no artefato.";return}
+  $("#m-s").textContent="Enviando "+(file.name||"imagem")+"…";
+  try{
+    const up=await AS.upload(file), o=rec(cur);
+    o[k]={id:up.id,nome:file.name||"print."+(file.type.split("/")[1]||"png"),t:Date.now(),size:up.sizeBytes||file.size};
+    log(o,(k==="a"?"Print ANTES":"Print DEPOIS")+" anexado");
+    await put(cur,o); openItem(cur,true); $("#m-s").textContent="Imagem salva.";
+    setTimeout(()=>{if($("#m-s").textContent==="Imagem salva.")$("#m-s").textContent=""},2500);
+  }catch(e){ $("#m-s").textContent="Falha no envio: "+(e&&e.message||"erro") }
+}
+["a","b"].forEach(k=>{
+  const d=$("#m-"+k);
+  d.addEventListener("click",()=>{const inp=document.createElement("input");inp.type="file";
+    inp.accept="image/png,image/jpeg";inp.onchange=()=>take(inp.files[0],k);inp.click()});
+  d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("over")});
+  d.addEventListener("dragleave",()=>d.classList.remove("over"));
+  d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("over");
+    if(e.dataTransfer.files&&e.dataTransfer.files[0])take(e.dataTransfer.files[0],k)});
+});
+let lastSlot="a";
+["a","b"].forEach(k=>$("#m-"+k).addEventListener("mouseenter",()=>lastSlot=k));
+document.addEventListener("paste",e=>{
+  if(!cur)return; const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith("image/"));
+  if(it){e.preventDefault();take(it.getAsFile(),lastSlot)}
+});
+$("#ov").addEventListener("click",async e=>{
+  const k=e.target.dataset&&e.target.dataset.del; if(!k||!cur)return;
+  const o=rec(cur), old=o[k]; o[k]=null; log(o,(k==="a"?"Print ANTES":"Print DEPOIS")+" removido");
+  await put(cur,o); openItem(cur,true);
+  if(AS&&old&&old.id){try{await AS.delete(old.id)}catch(_){}}
+});
+let tmr;
+function field(k,val){
+  if(!cur)return; const o=rec(cur), prev=o[k];
+  if(prev===val)return;
+  o[k]=val;
+  if(k==="st"){ o.dt = val==="Resolvido"?new Date().toLocaleDateString("pt-BR"):"";
+    log(o,"Status: "+prev+" → "+val); put(cur,o); openItem(cur,true); return }
+  clearTimeout(tmr); DATA[cur]=o;
+  tmr=setTimeout(()=>{const f=rec(cur); if(k==="rs"&&prev!==val)log(f,"Responsável definido");
+    if(k==="ob")log(f,"Descrição da modificação atualizada"); put(cur,f)},900);
+}
+$("#m-st").onchange=e=>field("st",e.target.value);
+$("#m-rs").oninput=e=>field("rs",e.target.value);
+$("#m-ob").oninput=e=>field("ob",e.target.value);
+
+/* ---------- eventos gerais ---------- */
+document.addEventListener("input",e=>{if(e.target.id==="f-q")paint()});
+document.addEventListener("change",e=>{if(/^f-(un|cr|tp|st|cp)$/.test(e.target.id))paint()});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"); if(o){openItem(o.dataset.open);return}
+  const c=e.target.closest(".chip");
+  if(c){chip=chip===c.dataset.q?"":c.dataset.q;
+    document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.q===chip));paint();return}
+  const u=e.target.closest(".uc");
+  if(u){$("#f-un").value=$("#f-un").value===u.dataset.un?"":u.dataset.un;paint()}
+});
+$("#b-clear").onclick=()=>{["f-q","f-un","f-cr","f-tp","f-st","f-cp"].forEach(i=>$("#"+i).value="");
+  chip="";document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));paint()};
+$("#b-csv").onclick=async()=>{
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const csv=[["Ponto","Posição","Unidade","Criticidade","Campanha","Tipo","Correção","Status","Responsável","O que foi modificado","Data resolução","Print antes","Print depois"].join(";")]
+   .concat(ITEMS.filter(ok).map(i=>{const r=rec(i.id);
+     return [i.p,i.s,i.u,i.c,i.cp.join(" / "),i.tp,i.d,r.st,r.rs,r.ob,r.dt,
+       r.a?"sim":"não",r.b?"sim":"não"].map(q).join(";")})).join("\n");
+  try{await navigator.clipboard.writeText(csv);$("#b-csv").textContent="CSV copiado ✓"}
+  catch(e){$("#b-csv").textContent="Não foi possível copiar"}
+  setTimeout(()=>$("#b-csv").textContent="Copiar CSV",2200);
+};
+paint();
+</script>
+</body>
+</html>
