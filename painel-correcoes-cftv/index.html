@@ -79,6 +79,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12px;font-weight:550;color:var(--ink-2)}
 .chip:hover{border-color:var(--brand-2)}.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.drv{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-size:12.5px;line-height:1.7}
+.drv b{color:var(--ink)}.drv a{color:var(--brand-2)}
+.drv .ln{color:var(--ink-2)}.drv .er{color:var(--crit)}
 </style>
 <div class="wrap"><section class="filters">
   <div class="frow">
@@ -89,8 +92,10 @@ button,select,input,textarea{font:inherit;color:inherit}
     <div class="fld"><label>Status</label><select id="f-st"></select></div>
     <div class="fld"><label>Campanha</label><select id="f-cp"></select></div>
     <div class="fld"><label>&nbsp;</label><button class="btn" id="b-clear">Limpar</button></div>
-    <div class="fld"><label>&nbsp;</label><button class="btn pri" id="b-csv">Copiar CSV</button></div>
+    <div class="fld"><label>&nbsp;</label><button class="btn" id="b-csv">Copiar CSV</button></div>
+    <div class="fld"><label>&nbsp;</label><button class="btn pri" id="b-drv">Enviar ao Drive</button></div>
   </div>
+  <div id="drv" class="drv" hidden></div>
   <div class="chips">
     <span class="chip" data-q="pend">Só pendentes</span>
     <span class="chip" data-q="urg">Crítica + Alta pendentes</span>
@@ -271,7 +276,8 @@ const ORD={"Crítica":0,"Alta":1,"Média":2,"Baixa":3,"Observação":4,"Conforme
 const $=s=>document.querySelector(s), uniq=a=>[...new Set(a)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const blank={st:"Pendente",rs:"",ob:"",dt:"",a:null,b:null,h:[]};
-let DATA={}, DB=null, AS=null, ME="", chip="", cur=null, ready=false;
+let DATA={}, DB=null, AS=null, MCP=null, ME="", chip="", cur=null, ready=false;
+const DRIVE_FOLDER="1_S9N60oLCdpDN4f43bijcO3qeuOXaSp8";
 
 /* ---------- armazenamento ---------- */
 const net=(cls,txt)=>{const n=$("#net");n.className="net "+cls;n.textContent=txt};
@@ -296,6 +302,7 @@ function log(o,txt){ o.h=(o.h||[]).concat([{t:Date.now(),w:ME,a:txt}]).slice(-30
     if(U){ try{ const m=typeof U.me==="function"?await U.me():null;
       ME=(m&&(m.name||m.displayName||m.email))||""; }catch(e){} }
     AS=await claude.use("assets");
+    claude.use("mcp").then(m=>MCP=m).catch(()=>{});
     DB=await claude.use("db");
     if(!DB){clearTimeout(t);net("warn","Somente leitura: entre na sua conta Claude pelo link do artefato para registrar correções e anexar prints.");return}
     DB.collection("itens").onSnapshot(s=>{ DATA=norm(s); ready=true; clearTimeout(t);
@@ -460,6 +467,83 @@ $("#b-csv").onclick=async()=>{
   try{await navigator.clipboard.writeText(csv);$("#b-csv").textContent="CSV copiado ✓"}
   catch(e){$("#b-csv").textContent="Não foi possível copiar"}
   setTimeout(()=>$("#b-csv").textContent="Copiar CSV",2200);
+};
+
+/* ---------- exportação para o Google Drive ---------- */
+function csvAll(){
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  return [["Ponto","Posição","Unidade","Criticidade","Campanha","Tipo","Correção","Status","Responsável","O que foi modificado","Data resolução","Print antes","Print depois"].join(";")]
+    .concat(ITEMS.map(i=>{const r=rec(i.id);
+      return [i.p,i.s,i.u,i.c,i.cp.join(" / "),i.tp,i.d,r.st,r.rs,r.ob,r.dt,
+        r.a?r.a.nome||"sim":"não", r.b?r.b.nome||"sim":"não"].map(q).join(";")})).join("\n");
+}
+async function drive(tool,input){
+  if(!MCP)throw new Error("conector do Google Drive indisponível neste acesso");
+  if(typeof MCP.callTool==="function"){
+    const r=await MCP.callTool("Google Drive",tool,input);
+    return r&&r.payload!==undefined?r.payload:r;
+  }
+  if(typeof MCP.server==="function"){
+    const s=await MCP.server("Google Drive");
+    if(s&&typeof s[tool]==="function")return await s[tool](input);
+  }
+  throw new Error("interface do conector não reconhecida");
+}
+async function b64(url){
+  const r=await fetch(url); if(!r.ok)throw new Error("HTTP "+r.status);
+  const bl=await r.blob();
+  return await new Promise((ok,no)=>{const f=new FileReader();
+    f.onload=()=>ok(String(f.result).split(",")[1]||"");f.onerror=()=>no(new Error("leitura falhou"));
+    f.readAsDataURL(bl)});
+}
+const safe=s=>String(s).replace(/[\\/:*?"<>|]/g,"-").replace(/\s+/g," ").trim();
+$("#b-drv").onclick=async()=>{
+  const box=$("#drv"), btn=$("#b-drv");
+  box.hidden=false; box.innerHTML=""; btn.disabled=true;
+  const say=(t,cls)=>{const d=document.createElement("div");d.className=cls||"ln";d.innerHTML=t;box.appendChild(d);return d};
+  try{
+    if(!MCP){MCP=await claude.use("mcp")}
+    const stamp=new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}).replace(/[/:]/g,"-");
+    say("Criando pasta da exportação…");
+    const fold=await drive("create_file",{title:"Exportação "+stamp,
+      contentMimeType:"application/vnd.google-apps.folder",parentId:DRIVE_FOLDER});
+    const fid=fold&&(fold.id||fold.fileId); if(!fid)throw new Error("não foi possível criar a pasta");
+    const furl=(fold&&fold.viewUrl)||("https://drive.google.com/drive/folders/"+fid);
+    say("Pasta criada: <a href='"+furl+"' target='_blank' rel='noopener'>abrir no Drive</a>");
+
+    say("Enviando a planilha de andamento…");
+    await drive("create_file",{title:"Andamento das correções",parentId:fid,
+      contentMimeType:"text/csv",textContent:csvAll()});
+    say("Planilha enviada.");
+
+    const pend=[];
+    ITEMS.forEach(i=>{const r=rec(i.id);
+      if(r.a)pend.push({i,r:r.a,k:"antes"}); if(r.b)pend.push({i,r:r.b,k:"depois"})});
+    if(!pend.length)say("Nenhum print anexado ainda — só a planilha foi enviada.");
+    let ok=0,fail=0;
+    for(let n=0;n<pend.length;n++){
+      const {i,r,k}=pend[n];
+      const line=say("Enviando print "+(n+1)+" de "+pend.length+" — "+esc(i.p)+" · "+esc(i.tp)+" · "+k+"…");
+      try{
+        const ext=(r.nome&&r.nome.split(".").pop()||"png").toLowerCase().replace(/[^a-z]/g,"")||"png";
+        const mime=ext==="jpg"||ext==="jpeg"?"image/jpeg":ext==="webp"?"image/webp":"image/png";
+        const data=await b64("/_blob/"+r.id);
+        await drive("create_file",{title:safe(i.p+" - "+i.tp+" - "+k)+"."+ext,parentId:fid,
+          contentMimeType:mime,base64Content:data,disableConversionToGoogleType:true});
+        line.innerHTML="Print "+(n+1)+"/"+pend.length+" — "+esc(i.p)+" · "+esc(i.tp)+" · "+k+" ✓"; ok++;
+      }catch(e){
+        line.className="er";
+        line.innerHTML="Print "+(n+1)+"/"+pend.length+" — "+esc(i.p)+" · "+k+": falhou ("+esc(e&&e.message||"erro")+")"; fail++;
+      }
+    }
+    say("<b>Concluído.</b> Planilha + "+ok+" imagem(ns) enviadas"+(fail?", "+fail+" falharam":"")+
+      ". <a href='"+furl+"' target='_blank' rel='noopener'>Abrir a pasta no Drive</a>");
+    if(DB){try{await DB.doc("meta/export").set({t:Date.now(),w:ME,url:furl,ok:ok,fail:fail})}catch(_){}}
+  }catch(e){
+    say("Falha na exportação: "+esc(e&&e.message||"erro")+
+      "<br>Verifique se o conector do Google Drive está ativo na sua conta Claude e se você abriu esta página pelo link do artefato.","er");
+  }
+  btn.disabled=false;
 };
 paint();
 </script>
