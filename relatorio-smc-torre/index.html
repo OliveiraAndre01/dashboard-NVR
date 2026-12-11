@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificação do analítico de intrusão · SMC TORRE</title>
+<style>
+:root{color-scheme:light;--azul:#0337C1;--tx:#1a1d29;--mu:#5b6275;--bd:#dfe3ee;--bg:#f5f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.55}
+.hero{position:relative;height:600px;background:url(img/ptz.jpg) center 55%/cover;border-bottom:8px solid var(--azul)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;padding:36px 6vw;background:linear-gradient(transparent,rgba(0,15,60,.85));color:#fff}
+.hero small{letter-spacing:.12em;font-weight:600;opacity:.85}.hero h1{margin:6px 0 4px;font-size:clamp(24px,3.2vw,38px);line-height:1.2}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:22px;padding:10px 6vw;flex-wrap:wrap}
+nav b{color:var(--azul);font-size:15px;letter-spacing:.04em}nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--azul)}
+main{max-width:1180px;margin:0 auto;padding:10px 24px 60px}h2{color:var(--azul);margin-top:44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--bg);border-radius:10px;padding:16px 18px}.kpi b{display:block;font-size:26px;color:var(--azul)}.kpi span{color:var(--mu);font-size:14px}
+dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px}dt{color:var(--mu)}dd{margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tools button,.tools input{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tools button.on{background:var(--azul);color:#fff;border-color:var(--azul)}.tools input{cursor:text;min-width:220px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--azul);color:#fff;text-align:left;padding:8px}
+section[id],.cam{scroll-margin-top:calc(var(--navh,43px) + 14px)}
+td{padding:7px 8px;border-bottom:1px solid var(--bd)}td.n{text-align:right;font-variant-numeric:tabular-nums}td a{color:var(--azul);font-weight:600;text-decoration:none}
+.b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}.ok{background:#d8f3df;color:#14612c}.nok{background:#fde0e0;color:#9b1c1c}.pend{background:#eef0f5;color:var(--mu)}
+.cam{border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:18px 0;break-inside:avoid}
+.cam header{display:flex;justify-content:space-between;align-items:center;gap:12px}.cam h3{margin:0;font-size:18px}
+.meta{color:var(--mu);font-size:13.5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}figure img{width:100%;border:1px solid var(--bd);border-radius:6px;cursor:zoom-in}
+.ph{position:relative;line-height:0}.mark{position:absolute;width:54px;height:54px;border:3px solid var(--azul);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.mark i{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--azul);color:#fff;font-size:11px;font-style:normal;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.4}figcaption{font-size:12.5px;color:var(--mu);text-align:center;margin-top:4px}
+.muted{color:var(--mu)}.obs{font-size:14px;background:#fff8e1;padding:8px 12px;border-radius:6px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}#lb img{max-width:96vw;max-height:94vh}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:70px;text-align:center}.sign div{border-top:1px solid var(--tx);padding-top:8px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+@media print{nav,.tools,#lb{display:none!important}.hero{height:300px}.cam{page-break-inside:avoid}th{position:static}}
+</style></head><body>
+
+<div class="hero"><div class="in"><small>RELATÓRIO TÉCNICO</small><h1>Verificação de funcionalidade do analítico de intrusão — cerca perimetral</h1>
+<div>Site: SMC TORRE · A/C Alexandro Cosmi e Renato Rocha · Data da verificação: 11/12/2026</div></div></div>
+
+<nav><b>SMC TORRE</b><a href="#resumo">Resumo</a><a href="#metodo">Metodologia</a><a href="#tabela">Resultados</a><a href="#inventario">Inventário</a><a href="#evidencias">Evidências</a><a href="#plano">Plano de ação</a><a href="#conclusao">Conclusão</a></nav>
+
+<main>
+<section id="resumo"><div class="kpis">
+<div class="kpi"><b>6</b><span>câmeras verificadas</span></div>
+<div class="kpi"><b>3</b><span>analítico operante</span></div>
+<div class="kpi"><b>2</b><span>não performaram</span></div>
+<div class="kpi"><b>1</b><span>apoio à operação (PTZ)</span></div>
+<div class="kpi"><b>3 s</b><span>tempo de acionamento</span></div>
+</div>
+<h2>Identificação</h2>
+<dl><dt>Site</dt><dd>SMC TORRE</dd>
+<dt>Destinatários</dt><dd>Alexandro Cosmi e Renato Rocha</dd>
+<dt>Data da verificação</dt><dd>11/12/2026</dd>
+<dt>Objeto</dt><dd>Funcionalidade do analítico de intrusão (cerca perimetral)</dd>
+<dt>Plataforma</dt><dd>HikCentral Web Client · gravador 10.64.40.212</dd>
+<dt>Escopo</dt><dd>6 câmeras</dd>
+<dt>Elaborado por</dt><dd>André Oliveira de Andrade</dd></dl></section>
+
+<section id="metodo"><h2>Metodologia</h2><ol>
+<li>Em cada ponto, um alvo humano foi introduzido na área delimitada pela regra de intrusão.</li>
+<li>O disparo do analítico foi confirmado pelo critério visual do sistema: a linha da região e o alvo passam a ser exibidos em vermelho. Ausência dessa sinalização indica que a regra não foi acionada.</li>
+<li>Para os pontos que dispararam, verificou-se o recebimento do alarme no HikCentral Web Client e o acionamento dos recursos de áudio e visual das câmeras.</li>
+<li>Cada ponto teve a captura correspondente registrada, com data e hora visíveis.</li></ol></section>
+
+<section id="tabela"><h2>Resultados por ponto</h2>
+<div class="tools"><button class="on" data-f="all">Todos</button><button data-f="ok">Operante</button><button data-f="nok">Não performou</button><button data-f="pend">Apoio</button><input id="q" placeholder="Buscar ponto…"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Ponto</th><th>Série</th><th>Modelo</th><th>Sensibilidade</th><th>Resultado</th></tr></thead><tbody>
+<tr data-s="ok"><td><a href="#P1">SMC Torre Lateral do Abrigo TIC</a></td><td>Value</td><td>DS-2CD1023G2-LIUF/SL</td><td class="n">90</td><td><span class="b ok">Operante</span></td></tr>
+<tr data-s="ok"><td><a href="#P2">SMC Torre Fundos Abrigo TIC</a></td><td>Value</td><td>DS-2CD1023G2-LIUF/SL</td><td class="n">90</td><td><span class="b ok">Operante</span></td></tr>
+<tr data-s="ok"><td><a href="#P3">SMC Torre Frente Abrigo TIC</a></td><td>Value</td><td>DS-2CD1023G2-LIUF/SL</td><td class="n">90</td><td><span class="b ok">Operante</span></td></tr>
+<tr data-s="nok"><td><a href="#P4">SMC Torre Abrigo Elétrico</a></td><td>Pro</td><td>DS-2CD2643G2-IZS</td><td class="n">—</td><td><span class="b nok">Não performou</span></td></tr>
+<tr data-s="nok"><td><a href="#P5">SMC Torre Abrigo TIC</a></td><td>Pro</td><td>DS-2CD2643G2-IZS</td><td class="n">—</td><td><span class="b nok">Não performou</span></td></tr>
+<tr data-s="pend"><td><a href="#P6">SMC Torre PTZ</a></td><td>PTZ Pro</td><td>DS-2DE5425IW-AE</td><td class="n">—</td><td><span class="b pend">Apoio · conforme</span></td></tr>
+</tbody></table></div>
+
+<h2>Desempenho dos pontos operantes</h2>
+<p>Os três pontos de cerca perimetral armaram com desempenho excelente. O acionamento foi verificado <b>3 segundos</b> após a intrusão do alvo na área delimitada. A sensibilidade desses pontos foi elevada de 50 para 90, o que trouxe maior velocidade no disparo do alarme.</p>
+<p>O alarme chegou ao HikCentral Web Client e <b>todos os recursos de áudio e visual das câmeras foram acionados no momento do disparo</b>, confirmando a cadeia completa de detecção e resposta nesses pontos.</p>
+
+<h2>Constatação sobre os pontos que não performaram</h2>
+<p>As câmeras SMC Torre Abrigo Elétrico e SMC Torre Abrigo TIC, instaladas na torre a aproximadamente 17,5 m e 35 m de altura respectivamente, não performaram como esperado para a finalidade de cerca perimetral.</p>
+<p>O analítico de intrusão depende do reconhecimento do alvo para gerar o evento, e não está preparado para operar com o enquadramento vertical resultante dessa altura de instalação. Essa é a razão técnica que fundamenta o reposicionamento previsto no plano de ação.</p>
+<p class="obs"><b>Observação relevante:</b> os três pontos que performaram utilizam câmeras da série Value, de especificação inferior às duas da série Pro que não performaram. Isso afasta a hipótese de limitação de equipamento e sustenta que a causa está na geometria de instalação, e não na capacidade das câmeras.</p>
+</section>
+
+<section id="inventario"><h2>Inventário dos dispositivos</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Ponto</th><th>Modelo</th><th>S/N</th><th>IP</th><th>Firmware</th><th>Baseline</th><th>Na baseline</th></tr></thead><tbody>
+<tr><td>SMC Torre Lateral do Abrigo TIC</td><td>DS-2CD1023G2-LIUF/SL</td><td>L58011981</td><td>10.64.40.27</td><td>V5.8.41 build 260714</td><td>V5.8.41 build 260714</td><td><span class="b ok">Sim</span></td></tr>
+<tr><td>SMC Torre Fundos Abrigo TIC</td><td>DS-2CD1023G2-LIUF/SL</td><td>L58012012</td><td>10.64.40.24</td><td>V5.8.41 build 260714</td><td>V5.8.41 build 260714</td><td><span class="b ok">Sim</span></td></tr>
+<tr><td>SMC Torre Frente Abrigo TIC</td><td>DS-2CD1023G2-LIUF/SL</td><td>L58012481</td><td>10.64.40.25</td><td>V5.8.41 build 260714</td><td>V5.8.41 build 260714</td><td><span class="b ok">Sim</span></td></tr>
+<tr><td>SMC Torre Abrigo Elétrico</td><td>DS-2CD2643G2-IZS</td><td>L57108442</td><td>10.64.40.26</td><td>V5.7.17 build 240606</td><td>V5.7.23 build 260320</td><td><span class="b nok">Não</span></td></tr>
+<tr><td>SMC Torre Abrigo TIC</td><td>DS-2CD2643G2-IZS</td><td>L57108309</td><td>10.64.40.22</td><td>V5.7.23 build 260320</td><td>V5.7.23 build 260320</td><td><span class="b ok">Sim</span></td></tr>
+<tr><td>SMC Torre PTZ</td><td>DS-2DE5425IW-AE</td><td>L57133782</td><td>10.64.40.23</td><td>V5.8.13 build 260402</td><td>V5.8.13 build 260402</td><td><span class="b ok">Sim</span></td></tr>
+</tbody></table></div>
+<p class="muted">Todos os dispositivos são da geração G3 e estão vinculados ao gravador 10.64.40.212.</p>
+<p class="obs"><b>Desvio identificado:</b> a câmera SMC Torre Abrigo Elétrico encontra-se fora da baseline, com firmware V5.7.17 build 240606 contra a versão de referência V5.7.23 build 260320. É o único dispositivo do site nessa condição.</p>
+</section>
+
+<section id="evidencias"><h2>Evidências por ponto</h2>
+
+<section class="cam" id="P1" data-s="ok"><header><h3>SMC Torre Lateral do Abrigo TIC</h3><span class="b ok">Operante</span></header>
+<p class="meta">DS-2CD1023G2-LIUF/SL &nbsp;|&nbsp; IP 10.64.40.27 &nbsp;|&nbsp; Sensibilidade <b>90</b> &nbsp;|&nbsp; Acionamento <b>3 s</b></p>
+<figure><img src="img/lateral.jpg" alt="SMC Torre Lateral do Abrigo TIC"><figcaption>11/12/2026, 15h14 — região e alvo em vermelho, confirmando o disparo do analítico de intrusão.</figcaption></figure></section>
+
+<section class="cam" id="P2" data-s="ok"><header><h3>SMC Torre Fundos Abrigo TIC</h3><span class="b ok">Operante</span></header>
+<p class="meta">DS-2CD1023G2-LIUF/SL &nbsp;|&nbsp; IP 10.64.40.24 &nbsp;|&nbsp; Sensibilidade <b>90</b> &nbsp;|&nbsp; Acionamento <b>3 s</b></p>
+<figure><img src="img/fundos.jpg" alt="SMC Torre Fundos Abrigo TIC"><figcaption>11/12/2026, 15h18 — região e alvo em vermelho, confirmando o disparo do analítico de intrusão.</figcaption></figure></section>
+
+<section class="cam" id="P3" data-s="ok"><header><h3>SMC Torre Frente Abrigo TIC</h3><span class="b ok">Operante</span></header>
+<p class="meta">DS-2CD1023G2-LIUF/SL &nbsp;|&nbsp; IP 10.64.40.25 &nbsp;|&nbsp; Sensibilidade <b>90</b> &nbsp;|&nbsp; Acionamento <b>3 s</b></p>
+<figure><img src="img/frente.jpg" alt="SMC Torre Frente Abrigo TIC"><figcaption>11/12/2026 — região e alvo em vermelho, confirmando o disparo do analítico de intrusão.</figcaption></figure></section>
+
+<section class="cam" id="P4" data-s="nok"><header><h3>SMC Torre Abrigo Elétrico</h3><span class="b nok">Não performou</span></header>
+<p class="meta">DS-2CD2643G2-IZS &nbsp;|&nbsp; IP 10.64.40.26 &nbsp;|&nbsp; Altura aproximada <b>17,5 m</b></p>
+<figure><img src="img/eletrico.jpg" alt="SMC Torre Abrigo Elétrico"><figcaption>11/12/2026, 15h30 — região exibida em azul, sem alvo enquadrado: o analítico não foi acionado.</figcaption></figure></section>
+
+<section class="cam" id="P5" data-s="nok"><header><h3>SMC Torre Abrigo TIC</h3><span class="b nok">Não performou</span></header>
+<p class="meta">DS-2CD2643G2-IZS &nbsp;|&nbsp; IP 10.64.40.22 &nbsp;|&nbsp; Altura aproximada <b>35 m</b></p>
+<figure><img src="img/abrigotic.jpg" alt="SMC Torre Abrigo TIC"><figcaption>11/12/2026, 15h32 — região exibida em azul, sem acionamento do analítico.</figcaption></figure></section>
+
+<section class="cam" id="P6" data-s="pend"><header><h3>SMC Torre PTZ</h3><span class="b pend">Apoio · conforme</span></header>
+<p class="meta">DS-2DE5425IW-AE &nbsp;|&nbsp; IP 10.64.40.23 &nbsp;|&nbsp; Função de suporte à operação</p>
+<figure><img src="img/ptz.jpg" alt="SMC Torre PTZ"><figcaption>11/12/2026, 15h37 — câmera operando conforme esperado, destinada ao monitoramento e ao apoio da operação para detalhamento de alvos.</figcaption></figure></section>
+</section>
+
+<section id="plano"><h2>Plano de ação</h2>
+<h3 style="margin-bottom:6px">Área de ponto cego identificada</h3>
+<p>A área abaixo foi identificada como ponto cego do analítico. Atualmente há duas câmeras instaladas, uma de cada lado da madeira. A indicação é posicionar uma terceira câmera voltada para frente, cobrindo o local na perspectiva registrada na imagem.</p>
+<figure style="max-width:460px;margin:14px auto"><div style="position:relative"><img src="img/pontocego.jpg" alt="Área de ponto cego"><span style="position:absolute;left:49.2%;top:29.4%;width:15%;height:8%;transform:translate(-50%,-50%);border:3px solid #ff2d2d;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.7);pointer-events:none"></span><span style="position:absolute;left:49.2%;top:21.3%;transform:translateX(-50%);background:#ff2d2d;color:#fff;font:700 11px/1.5 Inter,Segoe UI,Arial,sans-serif;padding:2px 9px;border-radius:999px;white-space:nowrap;pointer-events:none">2 câmeras instaladas</span></div><figcaption>Área de ponto cego — local indicado para a instalação da câmera reposicionada. Em destaque, no beiral do telhado, o ponto onde estão instaladas as duas câmeras existentes, uma de cada lado da madeira.</figcaption></figure>
+
+<div style="overflow-x:auto;margin-top:26px"><table><thead><tr><th>#</th><th>Ação</th><th>Detalhe</th><th>Data</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>Reposicionamento da câmera SMC Torre Abrigo Elétrico</b></td><td>Retirada da torre e instalada no ponto cego, entre as duas câmeras existentes, voltada para frente, cobrindo as lacunas de cobertura do analítico</td><td>A definir</td></tr>
+<tr><td class="n">2</td><td><b>Configuração da regra de intrusão no novo posicionamento</b></td><td>Regra própria para a câmera reposicionada, com sensibilidade 90, alinhada aos pontos que performaram</td><td>A definir</td></tr>
+<tr><td class="n">3</td><td><b>Adequação de infraestrutura</b></td><td>Infraestrutura necessária ao reposicionamento, a ser detalhada em etapa posterior</td><td>A definir</td></tr>
+<tr><td class="n">4</td><td><b>Desativação do analítico na SMC Torre Abrigo TIC</b></td><td>A câmera passa a ter finalidade exclusiva de monitoramento geral da planta, sendo indicada a desabilitação do analítico de intrusão</td><td>A definir</td></tr>
+<tr><td class="n">5</td><td><b>Atualização de firmware da SMC Torre Abrigo Elétrico</b></td><td>Adequação à baseline, de V5.7.17 build 240606 para V5.7.23 build 260320</td><td>17/12/2026</td></tr>
+<tr><td class="n">6</td><td><b>Teste de validação</b></td><td>Nova verificação nos mesmos moldes, com alvo entrando na área e confirmação por região e alvo em vermelho, após a aprovação do reposicionamento e a execução do serviço</td><td>A definir</td></tr>
+</tbody></table></div></section>
+
+<section id="conclusao"><h2>Conclusão</h2>
+<p>Dos seis pontos verificados no site SMC TORRE, três cumprem integralmente a função de cerca perimetral. Nesses pontos o analítico de intrusão armou com desempenho excelente, acionando em 3 segundos após a entrada do alvo na área delimitada, e a cadeia de resposta funcionou de ponta a ponta: o alarme chegou ao HikCentral Web Client e todos os recursos de áudio e visual das câmeras foram acionados no momento do disparo.</p>
+<p>Dois pontos não performaram como esperado para essa finalidade. A causa está na geometria de instalação: posicionadas na torre, a 17,5 m e 35 m de altura, essas câmeras produzem um enquadramento vertical com o qual o analítico de intrusão não está preparado para operar, por depender do reconhecimento do alvo. O fato de os pontos operantes utilizarem câmeras de especificação inferior reforça que a limitação não é de equipamento.</p>
+<p>A câmera PTZ opera conforme esperado na função a que se destina, servindo de apoio à operação para o detalhamento de alvos.</p>
+<p>O plano de ação concentra-se no reposicionamento da câmera SMC Torre Abrigo Elétrico para a área de ponto cego identificada, onde passará a operar com regra de intrusão própria, e na redefinição da SMC Torre Abrigo TIC para monitoramento geral da planta. A validação do resultado será feita por novo teste, nos mesmos moldes desta verificação.</p>
+<div class="sign"><div>André Oliveira de Andrade<br><span class="muted">Responsável técnico</span></div><div>Alexandro Cosmi · Renato Rocha<br><span class="muted">Destinatários</span></div></div></section>
+</main>
+<footer>Relatório de verificação do analítico de intrusão · SMC TORRE · 11/12/2026</footer>
+<div id="lb"><img alt=""></div>
+<script>
+const nav=document.querySelector('nav');
+const setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
+setNav();addEventListener('resize',setNav);addEventListener('load',setNav);
+const rows=[...document.querySelectorAll('tbody tr[data-s]')],cards=[...document.querySelectorAll('.cam')];let f='all';
+function apply(){const q=document.getElementById('q').value.toLowerCase();
+ rows.forEach(r=>r.style.display=((f==='all'||r.dataset.s===f)&&r.textContent.toLowerCase().includes(q))?'':'none');
+ cards.forEach(c=>c.style.display=((f==='all'||c.dataset.s===f)&&c.textContent.toLowerCase().includes(q))?'':'none');}
+document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tools button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply();});
+document.getElementById('q').oninput=apply;
+const lb=document.getElementById('lb');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lb.firstElementChild.src=i.src;lb.style.display='flex';});lb.onclick=()=>lb.style.display='none';
+</script></body></html>
