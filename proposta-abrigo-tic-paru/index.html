@@ -52,7 +52,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 <div class="kpi"><b>4</b><span>câmeras — Plano 2</span></div>
 <div class="kpi"><b>4 a 5,5 m</b><span>altura prevista de instalação</span></div>
 <div class="kpi"><b>3 a 8 m</b><span>faixa recomendada pelo fabricante</span></div>
-<div class="kpi"><b>20 dias</b><span>prazo após o aceite</span></div>
+<div class="kpi"><b>Imediato</b><span>prazo após o aceite</span></div>
 </div>
 
 <section id="origem">
@@ -65,18 +65,17 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 <dt>Responsável técnico</dt><dd>André Oliveira</dd>
 <dt>Gravador</dt><dd>iDS-7732NXI-M4/X</dd>
 <dt>Modelo proposto</dt><dd>Hikvision DS-2CD2643G2-IZS</dd>
-<dt>Prazo de execução</dt><dd>20 dias após o aceite do plano de ação</dd>
+<dt>Prazo de execução</dt><dd>Imediato, após o aceite do plano de ação</dd>
 </dl>
 
 <p>O plano de ação do relatório de 09/12/2026 previa o reposicionamento da câmera do ponto. A visita
 de 11/12 foi programada com esse objetivo específico: <b>certificar em campo se o reposicionamento
 resolveria o problema de desempenho do analítico de intrusão</b>.</p>
 
-<p>O reposicionamento foi executado e <b>não resolveu</b>. A verificação em campo identificou que a
-limitação não está no ajuste da posição dentro da torre, e sim na própria condição de instalação.
-É desse resultado que nascem os dois planos apresentados neste documento.</p>
+<p>A verificação em campo concluiu que o reposicionamento <b>não resolveria</b>, e por isso ele não
+chegou a ser executado. A limitação não está no ajuste da posição dentro da torre, e sim na própria
+condição de instalação. É desse resultado que nascem os dois planos apresentados neste documento.</p>
 
-<p class="muted">As conclusões aqui apresentadas resultam de análise técnica conduzida por profissional certificado.</p>
 </section>
 
 <section id="constatacao">
@@ -98,7 +97,9 @@ consistência necessária. O desempenho fica muito abaixo do esperado para a fun
 publicado pela Hikvision, recomenda que a câmera seja instalada entre 2 e 3 metros em ambiente interno e
 <b>entre 3 e 8 metros em ambiente externo</b>, acrescentando que, havendo cerca, a altura de instalação
 precisa ser superior à dela. O guia de proteção perimetral da mesma fabricante recomenda de 3 a 5 metros.
-A posição atual, na torre, está muito acima dessa faixa.</p>
+A posição atual, na torre, está muito acima dessa faixa. Dessa altura o alvo é visualizado na vertical,
+visto de cima, e o analítico não é treinado para reconhecer o alvo nesse ângulo — daí a falta de
+consistência na geração do evento.</p>
 </section>
 
 <section id="torre">
@@ -187,19 +188,19 @@ cabos em estrutura metálica aparente, a cerca de 2,5 metros do chão.</p>
 <h3 style="font-size:17px;margin-bottom:6px">Situação do plano de ação do relatório de 09/12/2026</h3>
 <table><thead><tr><th style="width:36px">#</th><th>Ação</th><th style="width:118px">Data</th><th style="width:150px">Situação</th></tr></thead><tbody>
 <tr><td class="n">1</td><td>Inserção da câmera em segundo NVR — iDS-7732NXI-M4/X</td><td>—</td><td><span class="b ok">Concluída</span></td></tr>
-<tr><td class="n">2</td><td>Reposicionamento da câmera<br><span class="muted">Objetivo da visita de 11/12: certificar a viabilidade do reposicionamento</span></td><td>11/12/2026</td><td><span class="b nok">Executada, sem resolução</span></td></tr>
+<tr><td class="n">2</td><td>Reposicionamento da câmera<br><span class="muted">Objetivo da visita de 11/12: certificar a viabilidade do reposicionamento. Constatada a inviabilidade em campo, não houve execução.</span></td><td>11/12/2026</td><td><span class="b nok">Inviável — não executada</span></td></tr>
 <tr><td class="n">3</td><td>Atualização de firmware do gravador DS-7108NI-Q1/M</td><td>17/12/2026</td><td><span class="b pend">Prevista</span></td></tr>
 <tr><td class="n">4</td><td>Atualização de firmware da câmera DS-2CD2643G2-IZS</td><td>17/12/2026</td><td><span class="b pend">Prevista</span></td></tr>
 </tbody></table>
 
 <h3 style="font-size:17px;margin:34px 0 6px">Ações propostas</h3>
-<p class="muted" style="font-size:14px;margin-top:0">Prazo de conclusão de <b>20 dias</b>, contados a partir do aceite do plano de ação pelo cliente. Responsável: André Oliveira.</p>
+<p class="muted" style="font-size:14px;margin-top:0">Execução <b>imediata</b>, a partir do aceite do plano de ação pelo cliente. Responsável: André Oliveira.</p>
 <table><thead><tr><th style="width:36px">#</th><th>Ação</th><th style="width:150px">Escopo</th><th style="width:190px">Prazo</th></tr></thead><tbody>
-<tr><td class="n">1</td><td><b>Instalação das câmeras 1 e 2 na fachada do abrigo</b><br><span class="muted">Dentro da faixa de 3 a 8 m e acima da linha do alambrado</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
-<tr><td class="n">2</td><td><b>Instalação das câmeras 3 e 4 nos corredores</b><br><span class="muted">Inclui o corredor com passagem de cabos</span></td><td>Somente plano 2</td><td>20 dias após o aceite</td></tr>
-<tr><td class="n">3</td><td><b>Vinculação dos pontos ao gravador e configuração das regras de intrusão</b><br><span class="muted">Gravador iDS-7732NXI-M4/X, com região de detecção própria para a área externa ao cercado</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
-<tr><td class="n">4</td><td><b>Reconfiguração da câmera da torre para monitoramento geral</b><br><span class="muted">Desabilitação da regra de intrusão nesse ponto</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
-<tr><td class="n">5</td><td><b>Teste de validação em campo</b><br><span class="muted">Com alvo entrando nas áreas delimitadas e confirmação do acionamento</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
+<tr><td class="n">1</td><td><b>Instalação das câmeras 1 e 2 na fachada do abrigo</b><br><span class="muted">Dentro da faixa de 3 a 8 m e acima da linha do alambrado</span></td><td>Planos 1 e 2</td><td>Imediato após o aceite</td></tr>
+<tr><td class="n">2</td><td><b>Instalação das câmeras 3 e 4 nos corredores</b><br><span class="muted">Inclui o corredor com passagem de cabos</span></td><td>Somente plano 2</td><td>Imediato após o aceite</td></tr>
+<tr><td class="n">3</td><td><b>Vinculação dos pontos ao gravador e configuração das regras de intrusão</b><br><span class="muted">Gravador iDS-7732NXI-M4/X, com região de detecção própria para a área externa ao cercado</span></td><td>Planos 1 e 2</td><td>Imediato após o aceite</td></tr>
+<tr><td class="n">4</td><td><b>Reconfiguração da câmera da torre para monitoramento geral</b><br><span class="muted">Desabilitação da regra de intrusão nesse ponto</span></td><td>Planos 1 e 2</td><td>Imediato após o aceite</td></tr>
+<tr><td class="n">5</td><td><b>Teste de validação em campo</b><br><span class="muted">Com alvo entrando nas áreas delimitadas e confirmação do acionamento</span></td><td>Planos 1 e 2</td><td>Imediato após o aceite</td></tr>
 </tbody></table>
 </section>
 
@@ -207,9 +208,9 @@ cabos em estrutura metálica aparente, a cerca de 2,5 metros do chão.</p>
 <h2>7. Conclusão</h2>
 
 <p>A visita de 11/12/2026 cumpriu o que o plano de ação de 09/12 previa: verificar em campo se o
-reposicionamento da câmera resolveria o baixo desempenho do analítico de intrusão. O reposicionamento
-foi executado e não resolveu, e a verificação apontou a condição de instalação como a origem do
-problema — a câmera opera a partir da torre, em enquadramento verticalizado, muito acima da faixa de
+reposicionamento da câmera resolveria o baixo desempenho do analítico de intrusão. A verificação
+concluiu que não resolveria — razão pela qual o reposicionamento não chegou a ser executado — e
+apontou a condição de instalação como a origem do problema — a câmera opera a partir da torre, em enquadramento verticalizado, muito acima da faixa de
 altura que o fabricante recomenda para proteção perimetral.</p>
 
 <p>A solução, portanto, não está em novo ajuste do ponto atual, e sim em pontos novos instalados na
@@ -220,7 +221,7 @@ entorno imediato do abrigo. O <b>plano 2</b> acrescenta a cobertura dos corredor
 de cabos a cerca de 2,5 metros do chão, hoje exposta e sem monitoramento — razão pela qual é o
 escopo recomendado.</p>
 
-<p>Aguardamos o aceite para início das atividades, com prazo de 20 dias a contar dessa aprovação.</p>
+<p>Aguardamos o aceite para início das atividades, com início imediato a contar dessa aprovação.</p>
 
 <div class="sign">
 <div><b>André Oliveira</b><br><span class="muted">Responsável técnico</span></div>
