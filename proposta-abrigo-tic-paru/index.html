@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta de novos pontos de monitoramento · Abrigo TIC Paru</title>
+<style>
+:root{color-scheme:light;--azul:#0337C1;--tx:#1a1d29;--mu:#5b6275;--bd:#dfe3ee;--bg:#f5f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.55}
+.hero{position:relative;height:600px;background:url(img/patio_perimetro.jpg) center 50%/cover;border-bottom:8px solid var(--azul)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;padding:36px 6vw;background:linear-gradient(transparent,rgba(0,15,60,.85));color:#fff}
+.hero small{letter-spacing:.12em;font-weight:600;opacity:.85}.hero h1{margin:6px 0 4px;font-size:clamp(24px,3.2vw,38px);line-height:1.2}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:22px;padding:10px 6vw;flex-wrap:wrap}
+nav b{color:var(--azul);font-size:15px;letter-spacing:.04em}nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--azul)}
+main{max-width:1180px;margin:0 auto;padding:10px 24px 60px}h2{color:var(--azul);margin-top:44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--bg);border-radius:10px;padding:16px 18px}.kpi b{display:block;font-size:26px;color:var(--azul)}.kpi span{color:var(--mu);font-size:14px}
+dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px}dt{color:var(--mu)}dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--azul);color:#fff;text-align:left;padding:8px}
+section[id],.cam{scroll-margin-top:calc(var(--navh,43px) + 14px)}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td.n{text-align:center;font-variant-numeric:tabular-nums}
+.b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}.ok{background:#d8f3df;color:#14612c}.nok{background:#fde0e0;color:#9b1c1c}.pend{background:#eef0f5;color:var(--mu)}
+.cam{border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:18px 0;break-inside:avoid}
+.cam header{display:flex;justify-content:space-between;align-items:center;gap:12px}.cam h3{margin:0;font-size:18px}
+.meta{color:var(--mu);font-size:13.5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}figure img{width:100%;border:1px solid var(--bd);border-radius:6px;cursor:zoom-in}
+figcaption{font-size:12.5px;color:var(--mu);text-align:center;margin-top:4px}
+.muted{color:var(--mu)}.obs{font-size:14px;background:#fff8e1;padding:10px 14px;border-radius:6px;border-left:4px solid #bf8f00}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.plan article{border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
+.plan article.p2{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}
+.plan h3{margin:0 0 2px;color:var(--azul);font-size:19px}.plan .sub{color:var(--mu);font-size:13.5px;margin-bottom:12px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:5px 0}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}#lb img{max-width:96vw;max-height:94vh}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:70px;text-align:center}.sign div{border-top:1px solid var(--tx);padding-top:8px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+@media (max-width:760px){.pair,.plan{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+@media print{nav,#lb{display:none!important}.hero{height:300px}.cam{page-break-inside:avoid}}
+</style>
+</head><body>
+
+<div class="hero"><div class="in">
+<small>RESULTADO DO PLANO DE AÇÃO · RELATÓRIO DE 09/12/2026</small>
+<h1>Proposta de novos pontos de monitoramento</h1>
+<div>Ponto Abrigo TIC Paru · A/C Alexandro Cosmi, Eduardo Léo e Renato Rocha · 14/12/2026</div>
+</div></div>
+
+<nav><b>ABRIGO TIC PARU</b>
+<a href="#origem">Origem</a><a href="#constatacao">Constatação</a><a href="#torre">Câmera da torre</a>
+<a href="#planos">Os dois planos</a><a href="#posicao">Posicionamento</a><a href="#acao">Plano de ação</a><a href="#conclusao">Conclusão</a></nav>
+
+<main>
+
+<div class="kpis">
+<div class="kpi"><b>2</b><span>câmeras — Plano 1</span></div>
+<div class="kpi"><b>4</b><span>câmeras — Plano 2</span></div>
+<div class="kpi"><b>4 a 5,5 m</b><span>altura prevista de instalação</span></div>
+<div class="kpi"><b>3 a 8 m</b><span>faixa recomendada pelo fabricante</span></div>
+<div class="kpi"><b>20 dias</b><span>prazo após o aceite</span></div>
+</div>
+
+<section id="origem">
+<h2>1. Origem desta proposta</h2>
+<dl>
+<dt>Site</dt><dd>Ponto Abrigo TIC Paru</dd>
+<dt>Documento de origem</dt><dd>Relatório de evidência e ações corretivas de 09/12/2026 — tentativa de roubo</dd>
+<dt>Visita de verificação</dt><dd>11/12/2026, no período da tarde</dd>
+<dt>Destinatários</dt><dd>Alexandro Cosmi, Eduardo Léo e Renato Rocha</dd>
+<dt>Responsável técnico</dt><dd>André Oliveira</dd>
+<dt>Gravador</dt><dd>iDS-7732NXI-M4/X</dd>
+<dt>Modelo proposto</dt><dd>Hikvision DS-2CD2643G2-IZS</dd>
+<dt>Prazo de execução</dt><dd>20 dias após o aceite do plano de ação</dd>
+</dl>
+
+<p>O plano de ação do relatório de 09/12/2026 previa o reposicionamento da câmera do ponto. A visita
+de 11/12 foi programada com esse objetivo específico: <b>certificar em campo se o reposicionamento
+resolveria o problema de desempenho do analítico de intrusão</b>.</p>
+
+<p>O reposicionamento foi executado e <b>não resolveu</b>. A verificação em campo identificou que a
+limitação não está no ajuste da posição dentro da torre, e sim na própria condição de instalação.
+É desse resultado que nascem os dois planos apresentados neste documento.</p>
+
+<p class="muted">As conclusões aqui apresentadas resultam de análise técnica conduzida por profissional certificado.</p>
+</section>
+
+<section id="constatacao">
+<h2>2. Constatação técnica</h2>
+
+<p>A câmera do ponto está instalada na estrutura da torre. Dessa posição, o enquadramento resultante
+é verticalizado: a cena é capturada praticamente de cima. O analítico de intrusão depende do
+reconhecimento do alvo para gerar o evento, e nesse enquadramento o alvo não é reconhecido com a
+consistência necessária. O desempenho fica muito abaixo do esperado para a função de cerca perimetral.</p>
+
+<div class="pair">
+<figure><img src="img/torre_posicao_atual.jpg" alt="Posição atual da câmera na torre">
+<figcaption>Figura 1 — Posição atual da câmera, na estrutura da torre.</figcaption></figure>
+<figure><img src="img/vista_atual_torre_topdown.png" alt="Imagem da câmera atual, vista de cima">
+<figcaption>Figura 2 — Imagem da câmera atual em 10/12/2026, 12h54. O enquadramento verticalizado captura telhado, pátio e alambrado.</figcaption></figure>
+</div>
+
+<p class="obs" style="margin-top:18px"><b>Referência do fabricante.</b> O guia de configuração do AcuSense NVR,
+publicado pela Hikvision, recomenda que a câmera seja instalada entre 2 e 3 metros em ambiente interno e
+<b>entre 3 e 8 metros em ambiente externo</b>, acrescentando que, havendo cerca, a altura de instalação
+precisa ser superior à dela. O guia de proteção perimetral da mesma fabricante recomenda de 3 a 5 metros.
+A posição atual, na torre, está muito acima dessa faixa.</p>
+</section>
+
+<section id="torre">
+<h2>3. Destino da câmera atual</h2>
+<p>A câmera instalada na torre <b>permanece no local</b>, com finalidade alterada para
+<b>monitoramento geral da planta</b>. A posição elevada é adequada para visão panorâmica do site,
+mas não para detecção por analítico de intrusão. A regra de intrusão nesse ponto passa a ser
+desabilitada, e a função de detecção é transferida para os pontos novos.</p>
+</section>
+
+<section id="planos">
+<h2>4. Os dois planos</h2>
+<p>Os dois planos compartilham as mesmas câmeras 1 e 2. O plano 2 <b>contém</b> o plano 1 e acrescenta
+dois pontos nos corredores. Não são propostas concorrentes: são escopo mínimo e escopo completo.</p>
+
+<div class="plan">
+<article>
+<h3>Plano 1</h3>
+<div class="sub">Escopo mínimo para resolução</div>
+<ul>
+<li><b>2 câmeras</b> na fachada do abrigo</li>
+<li>Câmera 1 e câmera 2</li>
+<li>Cobertura da entrada e do gerador</li>
+<li>A câmera 2 responde também pela detecção de movimentação em torno dos equipamentos externos ao cercado</li>
+</ul>
+</article>
+<article class="p2">
+<h3>Plano 2 — Projeto 2 TIC Paru</h3>
+<div class="sub">Escopo completo · recomendado</div>
+<ul>
+<li><b>4 câmeras</b></li>
+<li>As mesmas câmeras 1 e 2 da fachada</li>
+<li>Mais as câmeras 3 e 4, cobrindo os corredores</li>
+<li>Inclui o corredor onde há passagem de cabos a cerca de 2,5 m do chão, hoje sem cobertura</li>
+</ul>
+</article>
+</div>
+
+<p class="obs" style="margin-top:18px"><b>Por que o plano 2.</b> No corredor coberto pela câmera 3 existe
+passagem de cabos sobre estrutura metálica aparente, a cerca de 2,5 metros do chão — ao alcance de uma
+pessoa, sem necessidade de escada ou ferramenta. Trata-se de ativo exposto em um site que já registrou
+tentativa de roubo em 09/12/2026. Hoje essa área não tem cobertura de detecção.</p>
+</section>
+
+<section id="posicao">
+<h2>5. Posicionamento proposto</h2>
+
+<div class="cam">
+<header><h3>Câmeras 1 e 2 — fachada do abrigo</h3><span class="b ok">Plano 1 e Plano 2</span></header>
+<p class="meta">DS-2CD2643G2-IZS · altura prevista de instalação: 4 a 5,5 m</p>
+<p>As duas câmeras são instaladas na parte alta do revestimento da fachada, logo abaixo do beiral,
+voltadas para a frente do abrigo. A <b>câmera 1</b> está indicada em azul e a <b>câmera 2</b> em roxo.
+A altura prevista fica <b>dentro da faixa de 3 a 8 metros recomendada pelo fabricante</b> e acima da
+linha do alambrado, atendendo aos dois critérios do guia de instalação.</p>
+<figure style="max-width:520px;margin:14px auto"><img src="img/fachada_cam1_cam2_marcadas.jpg" alt="Posições das câmeras 1 e 2 na fachada">
+<figcaption>Figura 3 — Posições propostas. Em azul, a câmera 1; em roxo, a câmera 2.</figcaption></figure>
+</div>
+
+<div class="cam">
+<header><h3>Câmera 2 — função adicional</h3><span class="b ok">Plano 1 e Plano 2</span></header>
+<p>Além da entrada, a câmera 2 responde pela detecção de movimentação em torno dos
+<b>equipamentos instalados fora do cercado</b>, a aproximadamente 25 a 30 metros da fachada.
+Por estar além do alambrado, essa área exige região de detecção própria, independente da cerca
+virtual desenhada sobre o cercamento.</p>
+<figure style="max-width:620px;margin:14px auto"><img src="img/cam2_equipamentos_fora_cercado.png" alt="Equipamentos fora do cercado">
+<figcaption>Figura 4 — Em destaque, os equipamentos fora do cercado, no canto superior direito.</figcaption></figure>
+</div>
+
+<div class="cam">
+<header><h3>Câmeras 3 e 4 — corredores</h3><span class="b pend">Somente Plano 2</span></header>
+<p class="meta">DS-2CD2643G2-IZS</p>
+<p>Os dois pontos cobrem os corredores do site. O corredor da <b>câmera 3</b> concentra a passagem de
+cabos em estrutura metálica aparente, a cerca de 2,5 metros do chão.</p>
+<div class="pair">
+<figure><img src="img/corredor_cam3_cabos.png" alt="Passagem de cabos no corredor da câmera 3">
+<figcaption>Figura 5 — Corredor da câmera 3: passagem de cabos a cerca de 2,5 m do chão, ao alcance.</figcaption></figure>
+<figure><img src="img/projeto2_layout_4cameras.png" alt="Layout dos quatro pontos do plano 2">
+<figcaption>Figura 6 — Layout do Projeto 2 TIC Paru, com os quatro pontos e seus campos de visão.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="acao">
+<h2>6. Plano de ação</h2>
+
+<h3 style="font-size:17px;margin-bottom:6px">Situação do plano de ação do relatório de 09/12/2026</h3>
+<table><thead><tr><th style="width:36px">#</th><th>Ação</th><th style="width:118px">Data</th><th style="width:150px">Situação</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Inserção da câmera em segundo NVR — iDS-7732NXI-M4/X</td><td>—</td><td><span class="b ok">Concluída</span></td></tr>
+<tr><td class="n">2</td><td>Reposicionamento da câmera<br><span class="muted">Objetivo da visita de 11/12: certificar a viabilidade do reposicionamento</span></td><td>11/12/2026</td><td><span class="b nok">Executada, sem resolução</span></td></tr>
+<tr><td class="n">3</td><td>Atualização de firmware do gravador DS-7108NI-Q1/M</td><td>17/12/2026</td><td><span class="b pend">Prevista</span></td></tr>
+<tr><td class="n">4</td><td>Atualização de firmware da câmera DS-2CD2643G2-IZS</td><td>17/12/2026</td><td><span class="b pend">Prevista</span></td></tr>
+</tbody></table>
+
+<h3 style="font-size:17px;margin:34px 0 6px">Ações propostas</h3>
+<p class="muted" style="font-size:14px;margin-top:0">Prazo de conclusão de <b>20 dias</b>, contados a partir do aceite do plano de ação pelo cliente. Responsável: André Oliveira.</p>
+<table><thead><tr><th style="width:36px">#</th><th>Ação</th><th style="width:150px">Escopo</th><th style="width:190px">Prazo</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>Instalação das câmeras 1 e 2 na fachada do abrigo</b><br><span class="muted">Dentro da faixa de 3 a 8 m e acima da linha do alambrado</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
+<tr><td class="n">2</td><td><b>Instalação das câmeras 3 e 4 nos corredores</b><br><span class="muted">Inclui o corredor com passagem de cabos</span></td><td>Somente plano 2</td><td>20 dias após o aceite</td></tr>
+<tr><td class="n">3</td><td><b>Vinculação dos pontos ao gravador e configuração das regras de intrusão</b><br><span class="muted">Gravador iDS-7732NXI-M4/X, com região de detecção própria para a área externa ao cercado</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
+<tr><td class="n">4</td><td><b>Reconfiguração da câmera da torre para monitoramento geral</b><br><span class="muted">Desabilitação da regra de intrusão nesse ponto</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
+<tr><td class="n">5</td><td><b>Teste de validação em campo</b><br><span class="muted">Com alvo entrando nas áreas delimitadas e confirmação do acionamento</span></td><td>Planos 1 e 2</td><td>20 dias após o aceite</td></tr>
+</tbody></table>
+</section>
+
+<section id="conclusao">
+<h2>7. Conclusão</h2>
+
+<p>A visita de 11/12/2026 cumpriu o que o plano de ação de 09/12 previa: verificar em campo se o
+reposicionamento da câmera resolveria o baixo desempenho do analítico de intrusão. O reposicionamento
+foi executado e não resolveu, e a verificação apontou a condição de instalação como a origem do
+problema — a câmera opera a partir da torre, em enquadramento verticalizado, muito acima da faixa de
+altura que o fabricante recomenda para proteção perimetral.</p>
+
+<p>A solução, portanto, não está em novo ajuste do ponto atual, e sim em pontos novos instalados na
+altura adequada. A câmera da torre permanece no site, com finalidade de monitoramento geral.</p>
+
+<p>O <b>plano 1</b> entrega o mínimo necessário para restabelecer a detecção confiável na entrada e no
+entorno imediato do abrigo. O <b>plano 2</b> acrescenta a cobertura dos corredores, onde está a passagem
+de cabos a cerca de 2,5 metros do chão, hoje exposta e sem monitoramento — razão pela qual é o
+escopo recomendado.</p>
+
+<p>Aguardamos o aceite para início das atividades, com prazo de 20 dias a contar dessa aprovação.</p>
+
+<div class="sign">
+<div><b>André Oliveira</b><br><span class="muted">Responsável técnico</span></div>
+<div><b>Alexandro Cosmi · Eduardo Léo · Renato Rocha</b><br><span class="muted">Destinatários</span></div>
+</div>
+</section>
+
+</main>
+
+<footer>Ponto Abrigo TIC Paru · Proposta de novos pontos de monitoramento · 14/12/2026</footer>
+<div id="lb"><img alt=""></div>
+<script>
+const nav=document.querySelector('nav');
+const setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
+setNav();addEventListener('resize',setNav);addEventListener('load',setNav);
+const lb=document.getElementById('lb');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{lb.firstElementChild.src=i.src;lb.style.display='flex';});lb.onclick=()=>lb.style.display='none';
+</script></body></html>
