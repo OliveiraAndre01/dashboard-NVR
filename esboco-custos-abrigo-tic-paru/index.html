@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esboço de custos e possibilidades · Abrigo TIC Paru</title>
+<style>
+:root{color-scheme:light;--azul:#0337C1;--tx:#1a1d29;--mu:#5b6275;--bd:#dfe3ee;--bg:#f5f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.55}
+header.top{background:var(--azul);color:#fff;padding:34px 6vw 30px}
+header.top small{letter-spacing:.12em;font-weight:600;opacity:.85;font-size:13px}
+header.top h1{margin:8px 0 6px;font-size:clamp(23px,3vw,34px);line-height:1.2}
+header.top div{opacity:.92;font-size:15px}
+.rascunho{display:inline-block;background:#fff;color:var(--azul);font-weight:700;font-size:12px;
+  letter-spacing:.08em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;
+  align-items:center;gap:20px;padding:10px 6vw;flex-wrap:wrap}
+nav b{color:var(--azul);font-size:15px}nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--azul)}
+main{max-width:1120px;margin:0 auto;padding:10px 24px 60px}
+h2{color:var(--azul);margin-top:46px;font-size:23px}h3{font-size:17px;margin-bottom:6px}
+section[id]{scroll-margin-top:calc(var(--navh,43px) + 14px)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th{background:var(--azul);color:#fff;text-align:left;padding:8px}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+.b{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+.ok{background:#d8f3df;color:#14612c}.nok{background:#fde0e0;color:#9b1c1c}.pend{background:#eef0f5;color:var(--mu)}
+.obs{font-size:14px;background:#fff8e1;padding:11px 15px;border-radius:6px;border-left:4px solid #bf8f00;margin:14px 0}
+.muted{color:var(--mu)}
+.cen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.cen article{border:1px solid var(--bd);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column}
+.cen article.rec{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}
+.cen h3{margin:0 0 2px;color:var(--azul);font-size:19px}
+.cen .sub{color:var(--mu);font-size:13.5px;margin-bottom:12px;min-height:34px}
+.cen ul{margin:0 0 12px;padding-left:18px;font-size:14px}.cen li{margin:5px 0}
+.cen .pe{margin-top:auto;padding-top:12px;border-top:1px solid var(--bd);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:26px}
+.kpi{background:var(--bg);border-radius:10px;padding:16px 18px}
+.kpi b{display:block;font-size:25px;color:var(--azul)}.kpi span{color:var(--mu);font-size:13.5px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:22px}
+@media (max-width:860px){.cen{grid-template-columns:1fr}}
+@media print{nav{display:none}}
+</style></head><body>
+
+<header class="top">
+<div class="rascunho">ESBOÇO PARA REVISÃO</div>
+<small>PLANO 2 APROVADO · LEVANTAMENTO DE CUSTOS E POSSIBILIDADES</small>
+<h1>Ponto Abrigo TIC Paru — cenários de implantação</h1>
+<div>4 novas câmeras · retenção de 90 dias · 17/12/2026</div>
+</header>
+
+<nav><b>ABRIGO TIC PARU</b>
+<a href="#premissas">Premissas</a><a href="#cenarios">Cenários</a><a href="#armazenamento">Armazenamento</a>
+<a href="#comuns">Itens comuns</a><a href="#tecnicos">Pontos técnicos</a><a href="#pendencias">Pendências</a></nav>
+
+<main>
+
+<div class="kpis">
+<div class="kpi"><b>4</b><span>câmeras novas</span></div>
+<div class="kpi"><b>8</b><span>câmeras no parque final</span></div>
+<div class="kpi"><b>90 dias</b><span>retenção exigida</span></div>
+<div class="kpi"><b>4</b><span>cenários avaliados</span></div>
+</div>
+
+<section id="premissas">
+<h2>1. Premissas</h2>
+<p>O plano 2 foi aprovado: quatro câmeras novas, sendo duas na fachada do abrigo e duas nos
+corredores. Este documento levanta os cenários de equipamento e as implicações de cada um.</p>
+
+<p><b>A configuração atual não atende ao requisito de 90 dias de retenção.</b> A mudança é necessária
+independentemente do cenário escolhido.</p>
+
+<p>Base de cálculo de armazenamento adotada, para todos os cenários:</p>
+<table><thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Retenção</td><td>90 dias</td></tr>
+<tr><td>Modo de gravação</td><td>Contínua, por agendamento</td></tr>
+<tr><td>Compressão</td><td>H.265</td></tr>
+<tr><td>Taxa de quadros</td><td>15 fps</td></tr>
+<tr><td>Taxa de bits — 2 MP (1080p)</td><td>1.280 Kbps · 1.187 GB por câmera</td></tr>
+<tr><td>Taxa de bits — 4 MP (2560 × 1440)</td><td>1.792 Kbps · 1.661 GB por câmera</td></tr>
+</tbody></table>
+
+<div class="obs"><b>Sobre os 15 fps.</b> A adoção de 15 fps em lugar de 25 reduz o armazenamento em
+cerca de 39% sem alterar resolução. Em contrapartida, reduz a resolução temporal do vídeo pela
+metade, o que pesa em uso evidencial para acompanhar movimento rápido.</div>
+</section>
+
+<section id="cenarios">
+<h2>2. Os cenários</h2>
+
+<div class="cen">
+<article>
+<h3>Cenário 1</h3>
+<div class="sub">Reaproveitamento do gravador existente</div>
+<ul>
+<li>4× <b>DS-2CD2643G2-IZS</b> — 4 MP, varifocal 2,8 a 12 mm, inteligência na borda</li>
+<li>Gravador: <b>DS-7108NI-Q1/M</b> existente</li>
+</ul>
+<div class="pe"><span class="b nok">Não atende</span><br><span class="muted">Entrega 20 a 30 dias (câmeras)</span></div>
+</article>
+
+<article class="rec">
+<h3>Cenário 2</h3>
+<div class="sub">Gravador com inteligência — melhor desempenho</div>
+<ul>
+<li>4× <b>DS-2CD2643G2-IZS</b> — 4 MP, varifocal 2,8 a 12 mm</li>
+<li>Gravador: <b>DS-7616NXI-I2/VPro</b> ou <b>DS-7716NXI-I4/VPro</b></li>
+</ul>
+<div class="pe"><span class="b ok">Atende</span><br><span class="muted">Entrega 20 a 30 dias (gravador e câmeras)</span></div>
+</article>
+
+<article>
+<h3>Cenário 3</h3>
+<div class="sub">Pronta entrega — instalação imediata</div>
+<ul>
+<li>3× <b>DS-2CD1023G2-LIUF/SL</b> — 2 MP, luz estroboscópica e áudio bidirecional</li>
+<li>1× <b>DS-2CD2643G2-IZS</b> — 4 MP, varifocal 2,8 a 12 mm, na posição 2, <b>remanejada</b> do ponto SMC Torre Abrigo Elétrico — pronta entrega, sem aquisição</li>
+<li>Gravador: <b>iDS-7732NXI-M4/X</b></li>
+</ul>
+<div class="pe"><span class="b ok">Atende</span><br><span class="muted">Pronta entrega nos 4 pontos, com o remanejamento</span></div>
+</article>
+
+<article>
+<h3>Cenário 4</h3>
+<div class="sub">Mesmo quadro de câmeras do cenário 3, com gravador VPro</div>
+<ul>
+<li>3× <b>DS-2CD1023G2-LIUF/SL</b> — 2 MP, luz estroboscópica e áudio bidirecional</li>
+<li>1× <b>DS-2CD2643G2-IZS</b> — 4 MP, varifocal 2,8 a 12 mm, na posição 2, <b>remanejada</b> do ponto SMC Torre Abrigo Elétrico</li>
+<li>Gravador: <b>DS-7616NXI-I2/VPro</b> ou <b>DS-7716NXI-I4/VPro</b></li>
+</ul>
+<div class="pe"><span class="b ok">Atende</span><br><span class="muted">Câmeras em pronta entrega · gravador em 20 a 30 dias</span></div>
+</article>
+</div>
+
+<table><thead><tr>
+<th>Critério</th><th>Cenário 1</th><th>Cenário 2</th><th>Cenário 3</th><th>Cenário 4</th>
+</tr></thead><tbody>
+<tr><td><b>Retenção de 90 dias</b></td>
+  <td><span class="b nok">Não atende</span></td><td><span class="b ok">Atende</span></td><td><span class="b ok">Atende</span></td><td><span class="b ok">Atende</span></td></tr>
+<tr><td><b>Prazo de entrega — distribuidor</b></td><td>20 a 30 dias</td><td>20 a 30 dias</td><td>Imediato nos 4 pontos, com o remanejamento da câmera da SMC Torre</td><td>Câmeras imediatas, com o remanejamento · gravador em 20 a 30 dias</td></tr>
+<tr><td><b>Resolução das novas</b></td><td>4× 4 MP</td><td>4× 4 MP</td><td>3× 2 MP + 1× 4 MP</td><td>3× 2 MP + 1× 4 MP</td></tr>
+<tr><td><b>Dissuasão no ponto</b></td><td>IP Speaker já instalada no local</td><td>IP Speaker já instalada no local</td><td>IP Speaker já instalada no local, mais estrobo e áudio bidirecional em 3 pontos</td><td>IP Speaker já instalada no local, mais estrobo e áudio bidirecional em 3 pontos</td></tr>
+<tr><td><b>Analítico</b></td><td>Na borda</td><td>Na borda</td><td>Na borda, com camada no gravador para câmeras sem inteligência em 24 canais de 2 MP</td><td>Na borda, com camada no gravador limitada a 4 canais de 2 MP</td></tr>
+<tr><td><b>Margem para expansão</b></td><td>Nenhuma — 8 canais no limite</td><td>16 canais</td><td>32 canais</td><td>16 canais</td></tr>
+</tbody></table>
+
+<div class="obs"><b>Por que o cenário 1 não atende.</b> O critério que o reprova é o armazenamento. Pela base
+de cálculo adotada, o parque final de 8 câmeras exige <b>12,05 TB</b> para os 90 dias de retenção, e o
+DS-7108NI-Q1/M existente tem uma única baia SATA, com suporte a <b>até 6 TB</b> por disco. Nem o maior
+disco compatível alcança metade do necessário — a limitação é do equipamento, não da escolha do disco.</div>
+</section>
+
+<section id="armazenamento">
+<h2>3. Armazenamento</h2>
+<p>Volume necessário para 90 dias, considerando o parque final de 8 câmeras — as 4 existentes
+mais as 4 novas de cada cenário:</p>
+
+<table><thead><tr>
+<th>Cenário</th><th class="n">Composição do parque</th><th class="n">Só as 4 novas</th><th class="n">Parque completo</th>
+</tr></thead><tbody>
+<tr><td><b>Cenários 1 e 2</b></td><td class="n">2× 2 MP + 6× 4 MP</td><td class="n">6,49 TB</td><td class="n"><b>12,05 TB</b></td></tr>
+<tr><td><b>Cenários 3 e 4</b></td><td class="n">5× 2 MP + 3× 4 MP</td><td class="n">5,10 TB</td><td class="n"><b>10,66 TB</b></td></tr>
+</tbody></table>
+
+<h3 style="margin-top:28px">Capacidade dos gravadores</h3>
+<table><thead><tr>
+<th>Gravador</th><th class="n">Canais</th><th class="n">Baias</th><th class="n">Por disco</th><th>Situação</th>
+</tr></thead><tbody>
+<tr><td><b>DS-7108NI-Q1/M</b> <span class="muted">(existente)</span></td><td class="n">8</td><td class="n">1</td><td class="n">até 6 TB</td>
+  <td><span class="b nok">Insuficiente</span> <span class="muted">— teto de 6 TB contra 12,05 TB necessários</span></td></tr>
+<tr><td><b>DS-7616NXI-I2/VPro</b></td><td class="n">16</td><td class="n">2</td><td class="n">até 20 TB</td>
+  <td><span class="b ok">Atende</span></td></tr>
+<tr><td><b>DS-7716NXI-I4/VPro</b></td><td class="n">16</td><td class="n">4</td><td class="n">até 20 TB</td>
+  <td><span class="b ok">Atende</span> <span class="muted">— maior margem de crescimento</span></td></tr>
+<tr><td><b>iDS-7732NXI-M4/X</b></td><td class="n">32</td><td class="n">4</td><td class="n">até 20 TB</td>
+  <td><span class="b ok">Atende</span> <span class="muted">— 4 baias cobrem os 10,66 TB com folga</span></td></tr>
+</tbody></table>
+
+<div class="obs"><b>Limitação do cenário 1.</b> O DS-7108NI-Q1/M tem uma única baia SATA, de até 6 TB.
+Não é questão de escolher um disco maior: o teto do equipamento fica abaixo do necessário. Some-se
+que os 8 canais ficariam totalmente ocupados pelas 8 câmeras, sem nenhuma margem para expansão.</div>
+</section>
+
+<section id="comuns">
+<h2>4. Itens comuns a todos os cenários</h2>
+<table><thead><tr><th class="n">Qtd.</th><th>Item</th><th>Observação</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>Switch PoE DS-3E1318P-EI/M</b></td>
+  <td>16 portas PoE 10/100, 1 Gigabit RJ45, 1 combo Gigabit, orçamento PoE de 130 W, até 30 W por
+  porta, alcance estendido de até 300 m. Necessário porque nenhum dos gravadores das três opções
+  tem PoE integrado. <span class="muted">Confirmar se já existe switch no local.</span></td></tr>
+<tr><td class="n">—</td><td><b>Discos rígidos</b></td>
+  <td>Dimensionados conforme a tabela de armazenamento, de acordo com o cenário escolhido.</td></tr>
+<tr><td class="n">—</td><td><b>Infraestrutura e cabeamento</b></td>
+  <td>Lançamento de UTP dos quatro pontos até o rack, fixação e eletrodutos.
+  <span class="muted">A levantar pelo setor responsável.</span></td></tr>
+<tr><td class="n">—</td><td><b>Instalação e configuração</b></td>
+  <td>Montagem, direcionamento, configuração das regras de intrusão e teste de validação em campo.</td></tr>
+</tbody></table>
+</section>
+
+<section id="tecnicos">
+<h2>5. Pontos técnicos a destacar</h2>
+
+<h3>Posição 2 — a câmera indicada é a varifocal</h3>
+<p>A câmera 2 acumula a cobertura da entrada com a detecção de movimentação nos equipamentos
+externos ao cercado, a 25 a 30 m da fachada. A <b>DS-2CD2643G2-IZS</b>, por ter lente varifocal de
+2,8 a 12 mm, é a mais indicada para esse ponto: permite ajustar o alcance em campo até a distância
+necessária. Os três cenários adotam a varifocal nessa posição, justamente por causa da distância —
+no cenário 3 ela é a única exceção às câmeras de lente fixa.</p>
+
+<h3>Proteção perimetral pelo gravador — limite de 4 canais</h3>
+<p>Tanto o DS-7616NXI-I2/VPro quanto o DS-7716NXI-I4/VPro fazem proteção perimetral por gravador
+em <b>até 4 canais, com análise de vídeo em 2 MP</b>. Nos cenários propostos isso não é restrição,
+porque o analítico roda na borda, nas próprias câmeras. O registro é relevante para o futuro:
+<b>se forem acrescentadas câmeras sem inteligência própria</b>, o gravador cobre no máximo quatro
+delas, e só em 2 MP.</p>
+
+<h3>Cenário 3 — pronta entrega nos quatro pontos por remanejamento</h3>
+<p>A câmera instalada hoje na <b>SMC Torre Abrigo Elétrico</b> é uma DS-2CD2643G2-IZS, exatamente o
+modelo varifocal que a posição 2 exige. Remanejando-a para cá, o cenário 3 passa a ser integralmente
+de pronta entrega: a <b>posição 2 é atendida por remanejamento</b>, sem esperar os 20 a 30 dias do
+distribuidor e sem aquisição dessa câmera.
+<span class="muted">Antes do remanejamento, atualizar o firmware da câmera: ela está em V5.7.17 build 240606,
+fora da baseline V5.7.23 build 260320.</span></p>
+
+<h3>Cenário 3 — casamento entre câmera e gravador</h3>
+<p>As três câmeras de ponto próximo do cenário 3 são de 2 MP, exatamente a resolução em que o
+analítico por gravador é especificado. O iDS-7732NXI-M4/X faz proteção perimetral por gravador em 24 canais de 2 MP, o que
+dá a esse cenário a maior folga para processamento no gravador, além da entrega imediata.
+O <b>cenário 4</b> mantém exatamente o mesmo quadro de câmeras, trocando apenas o gravador pela linha
+VPro: o analítico segue na borda e o resultado em campo é o mesmo, mas a camada do gravador cai de
+24 para 4 canais em 2 MP e o prazo do gravador passa a 20 a 30 dias.</p>
+</section>
+
+<section id="pendencias">
+<h2>6. Pendências</h2>
+<table><thead><tr><th>Item</th><th>Responsável</th></tr></thead><tbody>
+<tr><td>Levantamento de infraestrutura — distâncias de cabo, eletrodutos, fixação</td><td>Setor responsável</td></tr>
+<tr><td>Confirmação da existência de switch PoE no local</td><td>Setor responsável</td></tr>
+<tr><td>Pontos comerciais e preços</td><td>Setor responsável</td></tr>
+</tbody></table>
+</section>
+
+</main>
+<footer>Esboço para revisão · Ponto Abrigo TIC Paru · 17/12/2026</footer>
+<script>
+const nav=document.querySelector('nav');
+const setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
+setNav();addEventListener('resize',setNav);addEventListener('load',setNav);
+</script></body></html>
