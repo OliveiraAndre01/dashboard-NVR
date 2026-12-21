@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-lapse da obra</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --text:#1b1f24; --muted:#5f6b7a; --line:#dde1e6;
+  --accent:#1f6feb; --accent-text:#ffffff; --ok:#1a7f37; --warn:#9a6700; --err:#cf222e;
+  --chip:#eef1f4;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1216; --panel:#171b21; --text:#e6e9ed; --muted:#9aa5b1; --line:#2a3038;
+    --accent:#4c8dff; --accent-text:#0b0e12; --ok:#3fb950; --warn:#d29922; --err:#f85149;
+    --chip:#222830;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;margin:0;font-weight:650}
+.status{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.chip{background:var(--chip);border-radius:999px;padding:3px 10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+nav{display:flex;gap:4px;padding:10px 20px 0;max-width:1200px;margin:0 auto;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);font:inherit;padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:16px 20px 40px}
+section{display:none} section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;object-fit:contain;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.muted{color:var(--muted);font-size:13px}
+button.btn,a.btn{background:var(--accent);color:var(--accent-text);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,a.ghost{background:var(--chip);color:var(--text)}
+button:disabled{opacity:.5;cursor:default}
+select,input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=range]{flex:1;min-width:160px;padding:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td.actions{white-space:nowrap;text-align:right}
+td.actions a,td.actions button{margin-left:6px;padding:5px 10px;font-size:13px}
+video{width:100%;border-radius:8px;background:#000;display:block}
+.state-done{color:var(--ok)} .state-error{color:var(--err)} .state-running,.state-queued{color:var(--warn)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.msg{margin-top:10px;font-size:14px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:6px;vertical-align:middle;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (max-width:640px){ header,nav,main{padding-left:16px;padding-right:16px} td.actions a,td.actions button{margin:4px 0 0 0} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Time-lapse da obra</h1>
+  <div class="status" id="status"><span class="chip">carregando&#8230;</span></div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-tab="live" aria-selected="true">Ao vivo</button>
+  <button role="tab" data-tab="days" aria-selected="false">Fotos por dia</button>
+  <button role="tab" data-tab="videos" aria-selected="false">V&#237;deos</button>
+  <button role="tab" data-tab="make" aria-selected="false">Gerar time-lapse</button>
+</nav>
+
+<main>
+  <!-- Ao vivo -->
+  <section id="tab-live" class="on">
+    <div class="card">
+      <div class="row seg" id="liveModes" style="margin-top:0;margin-bottom:12px">
+        <button class="btn" data-mode="video" aria-pressed="true">V&#237;deo ao vivo</button>
+        <button class="btn ghost" data-mode="photo" aria-pressed="false">&#218;ltima foto</button>
+      </div>
+      <video id="liveVideo" class="frame" muted autoplay playsinline style="display:none"></video>
+      <img id="liveImg" class="frame" alt="&#218;ltima foto capturada">
+      <div class="row">
+        <span id="liveInfo" class="muted"></span>
+        <span style="flex:1"></span>
+        <a class="btn ghost" id="liveOpen" href="/latest.jpg" target="_blank">Abrir em tamanho real</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fotos por dia -->
+  <section id="tab-days">
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <label>Dia <select id="daySel"></select></label>
+        <span id="dayCount" class="muted" style="align-self:flex-end"></span>
+      </div>
+      <img id="dayImg" class="frame" alt="Foto do dia selecionado" style="margin-top:12px">
+      <div class="row">
+        <button class="btn" id="dayPlay">&#9654; Reproduzir</button>
+        <input type="range" id="daySlider" min="0" max="0" value="0" aria-label="Foto do dia">
+        <span id="dayTime" class="muted" style="min-width:70px;text-align:right"></span>
+      </div>
+      <div class="row">
+        <a class="btn ghost" id="dayOpen" target="_blank">Abrir esta foto</a>
+        <button class="btn ghost" id="dayMake">Gerar v&#237;deo deste dia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- V&#237;deos -->
+  <section id="tab-videos">
+    <div class="card" id="playerCard" style="display:none;margin-bottom:16px">
+      <video id="player" controls preload="metadata"></video>
+      <div class="row"><strong id="playerName"></strong></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>V&#237;deo</th><th>Tamanho</th><th>Gerado em</th><th></th></tr></thead>
+        <tbody id="videoRows"></tbody>
+      </table>
+      <div id="videoEmpty" class="empty" style="display:none">Nenhum v&#237;deo ainda. O v&#237;deo de cada dia &#250;til &#233; gerado automaticamente no fim da tarde, ou voc&#234; pode gerar um na aba &#8220;Gerar time-lapse&#8221;.</div>
+    </div>
+  </section>
+
+  <!-- Gerar -->
+  <section id="tab-make">
+    <div class="card">
+      <div class="grid">
+        <label>De <input type="date" id="mkFrom"></label>
+        <label>At&#233; <input type="date" id="mkTo"></label>
+        <label>Velocidade (fotos por segundo)
+          <select id="mkFps"><option>15</option><option>24</option><option selected>30</option><option>60</option></select>
+        </label>
+        <label>Usar
+          <select id="mkStep">
+            <option value="1" selected>todas as fotos</option>
+            <option value="2">1 a cada 2 fotos</option>
+            <option value="3">1 a cada 3 fotos</option>
+            <option value="6">1 a cada 6 fotos</option>
+            <option value="15">1 a cada 15 fotos</option>
+            <option value="30">1 a cada 30 fotos</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted" id="mkEstimate"></p>
+      <div class="row">
+        <button class="btn" id="mkGo">Gerar v&#237;deo</button>
+        <span class="msg" id="mkMsg"></span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <strong>Pedidos recentes</strong>
+      <table style="margin-top:8px">
+        <thead><tr><th>Per&#237;odo</th><th>Situa&#231;&#227;o</th><th>Atualizado</th></tr></thead>
+        <tbody id="jobRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = async (url, opt) => { const r = await fetch(url, opt); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.statusText); return j; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDay = d => { const [y,m,dd] = d.split('-'); return `${dd}/${m}/${y}`; };
+const timeOf = name => { const m = name.match(/_(\d{2})-(\d{2})-(\d{2})\.jpg$/); return m ? `${m[1]}:${m[2]}:${m[3]}` : ''; };
+let status = null, days = [];
+
+// ---- abas ----
+function showTab(t){
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 'tab-' + t));
+  try { localStorage.setItem('tl-tab', t); } catch(e) {}
+  if (t === 'live') setMode(liveMode); else stopVideo();
+  if (t === 'videos') loadVideos();
+  if (t === 'make') { loadJobs(); estimate(); }
+  if (t === 'days' && !$('#daySel').options.length) loadDays();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+// ---- status / ao vivo ----
+function daysLabel(){
+  const d = (status && status.days) || [];
+  if (d.length === 7) return 'todos os dias';
+  if (d.length === 5 && !d.includes('Saturday') && !d.includes('Sunday')) return 'seg a sex';
+  const pt = {Monday:'seg',Tuesday:'ter',Wednesday:'qua',Thursday:'qui',Friday:'sex',Saturday:'s\u00e1b',Sunday:'dom'};
+  return d.map(x => pt[x] || x).join(', ');
+}
+async function loadStatus(){
+  try {
+    status = await api('/api/status');
+    const svcOk = status.captureService === 'Running';
+    const chips = [
+      `<span class="chip"><span class="dot" style="background:var(${svcOk ? '--ok' : '--err'})"></span>Captura: ${svcOk ? 'ativa' : esc(status.captureService)}</span>`,
+      `<span class="chip">Janela ${esc(status.window)}, ${daysLabel()}</span>`,
+      `<span class="chip">Disco livre ${status.diskFreeGB} GB</span>`
+    ];
+    $('#status').innerHTML = chips.join('');
+    if (!status.liveEnabled) { $('#liveModes').style.display = 'none'; if (liveMode === 'video') setMode('photo'); }
+    if (liveMode === 'photo') {
+      // voltou o ao vivo (ex.: comecou o horario de captura): troca sozinho para o video
+      if (livePref === 'video' && liveNote && status.liveAvailable && $('#tab-live').classList.contains('on')) setMode('video');
+      else showPhoto();
+    }
+  } catch(e) { $('#status').innerHTML = `<span class="chip" style="color:var(--err)">Sem conex\u00e3o com o servidor</span>`; }
+}
+
+function showPhoto(){
+  if (!status) return;
+  if (status.latestFile) {
+    $('#liveImg').src = '/latest.jpg?t=' + Date.now();
+    $('#liveInfo').textContent = (liveNote ? liveNote + ' ' : '') + `\u00daltima foto: ${fmtDay(status.latestDay)} \u00e0s ${timeOf(status.latestFile)}`;
+  } else {
+    $('#liveInfo').textContent = 'Ainda n\u00e3o h\u00e1 fotos capturadas.';
+  }
+}
+
+// ---- video ao vivo (HLS) ----
+let liveMode = 'video', livePref = 'video', liveNote = '', hls = null, liveRun = 0;
+try { livePref = liveMode = localStorage.getItem('tl-live') || 'video'; } catch(e) {}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let hlsLib = null;
+function loadHlsLib(){
+  if (window.Hls) return Promise.resolve(true);
+  if (hlsLib) return hlsLib;
+  const add = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(!!window.Hls); s.onerror = () => res(false); document.head.appendChild(s); });
+  hlsLib = add('/hls.min.js').then(ok => ok || add('https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'));
+  return hlsLib;
+}
+function stopVideo(){
+  liveRun++;
+  if (hls) { hls.destroy(); hls = null; }
+  const v = $('#liveVideo'); v.pause(); v.removeAttribute('src'); v.load();
+}
+function setMode(m, note){
+  liveMode = m; liveNote = note || '';
+  if (!note) { livePref = m; try { localStorage.setItem('tl-live', m); } catch(e) {} }
+  document.querySelectorAll('#liveModes button').forEach(b => { const on = b.dataset.mode === m; b.setAttribute('aria-pressed', on); b.classList.toggle('ghost', !on); });
+  $('#liveVideo').style.display = m === 'video' ? 'block' : 'none';
+  $('#liveImg').style.display = m === 'photo' ? 'block' : 'none';
+  $('#liveOpen').style.display = m === 'photo' ? '' : 'none';
+  if (m === 'video') startVideo(); else { stopVideo(); showPhoto(); }
+}
+document.querySelectorAll('#liveModes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+async function startVideo(){
+  stopVideo();
+  if (status && status.liveSource === 'captura' && !status.liveAvailable)
+    return setMode('photo', `O v\u00eddeo ao vivo funciona no hor\u00e1rio de captura (${status.window}, ${daysLabel()}).`);
+  const run = liveRun, v = $('#liveVideo'), info = $('#liveInfo');
+  info.textContent = 'Conectando \u00e0 c\u00e2mera\u2026';
+  let ready = false;
+  for (let i = 0; i < 30 && run === liveRun; i++) {
+    const r = await fetch('/live/live.m3u8', {cache: 'no-store'}).catch(() => null);
+    if (r && r.ok && (await r.text()).includes('.ts')) { ready = true; break; }
+    await sleep(1000);
+  }
+  if (run !== liveRun) return;
+  if (!ready) return setMode('photo', 'A c\u00e2mera n\u00e3o respondeu ao v\u00eddeo ao vivo.');
+  const goLive = () => { info.innerHTML = '<span class="live-dot"></span>Ao vivo, com alguns segundos de atraso.'; };
+  if (await loadHlsLib() && window.Hls.isSupported()) {
+    if (run !== liveRun) return;
+    hls = new Hls({liveSyncDurationCount: 2, manifestLoadingMaxRetry: 6, levelLoadingMaxRetry: 6, fragLoadingMaxRetry: 6});
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => {}); goLive(); });
+    let mediaRetry = 0;
+    hls.on(Hls.Events.ERROR, (e, d) => {
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRetry++ < 2) return hls.recoverMediaError();
+      if (d.type === Hls.ErrorTypes.NETWORK_ERROR && mediaRetry++ < 4) return setTimeout(() => hls && hls.startLoad(), 2000);
+      setMode('photo', d.type === Hls.ErrorTypes.MEDIA_ERROR ? 'O navegador n\u00e3o reproduz o formato de v\u00eddeo da c\u00e2mera.' : 'O v\u00eddeo ao vivo caiu.');
+    });
+    hls.loadSource('/live/live.m3u8');
+    hls.attachMedia(v);
+  } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+    v.src = '/live/live.m3u8'; v.play().catch(() => {}); goLive();
+  } else {
+    setMode('photo', 'N\u00e3o foi poss\u00edvel carregar o player de v\u00eddeo.');
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  const onLive = $('#tab-live').classList.contains('on');
+  if (document.hidden) { if (liveMode === 'video') stopVideo(); }
+  else if (onLive && liveMode === 'video') startVideo();
+});
+
+// ---- fotos por dia ----
+let frames = [], playTimer = null;
+async function loadDays(){
+  days = await api('/api/days');
+  const sel = $('#daySel');
+  sel.innerHTML = days.map(d => `<option value="${d}">${fmtDay(d)}</option>`).join('');
+  if (days.length) loadFrames(days[0]); else { $('#dayCount').textContent = 'Nenhum dia gravado ainda.'; }
+}
+async function loadFrames(day){
+  stopPlay();
+  frames = await api('/api/frames?day=' + day);
+  const sl = $('#daySlider');
+  sl.max = Math.max(0, frames.length - 1); sl.value = sl.max;
+  $('#dayCount').textContent = `${frames.length} fotos` + (status ? ` de ${status.expectedPerDay} esperadas` : '');
+  showFrame();
+}
+function showFrame(){
+  if (!frames.length) { $('#dayImg').removeAttribute('src'); $('#dayTime').textContent = ''; return; }
+  const day = $('#daySel').value, f = frames[$('#daySlider').value];
+  const url = `/frames/${day}/${f}`;
+  $('#dayImg').src = url; $('#dayOpen').href = url; $('#dayTime').textContent = timeOf(f);
+}
+function stopPlay(){ clearInterval(playTimer); playTimer = null; $('#dayPlay').textContent = '\u25b6 Reproduzir'; }
+$('#daySel').onchange = e => loadFrames(e.target.value);
+$('#daySlider').oninput = showFrame;
+$('#dayPlay').onclick = () => {
+  if (playTimer) return stopPlay();
+  const sl = $('#daySlider'); if (+sl.value >= +sl.max) sl.value = 0;
+  $('#dayPlay').textContent = '\u275a\u275a Pausar';
+  playTimer = setInterval(() => { if (+sl.value >= +sl.max) return stopPlay(); sl.value = +sl.value + 1; showFrame(); }, 150);
+};
+$('#dayMake').onclick = () => { const d = $('#daySel').value; if (!d) return; $('#mkFrom').value = d; $('#mkTo').value = d; showTab('make'); };
+
+// ---- v\u00eddeos ----
+async function loadVideos(){
+  const vids = await api('/api/videos');
+  $('#videoEmpty').style.display = vids.length ? 'none' : 'block';
+  $('#videoRows').innerHTML = vids.map(v => `<tr>
+    <td>${esc(v.name)}</td><td>${v.sizeMB} MB</td><td>${esc(v.modified)}</td>
+    <td class="actions"><button class="btn" data-play="${esc(v.name)}">Assistir</button><a class="btn ghost" href="/videos/${encodeURIComponent(v.name)}?download=1">Baixar</a></td>
+  </tr>`).join('');
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => {
+    $('#playerCard').style.display = 'block';
+    $('#player').src = '/videos/' + encodeURIComponent(b.dataset.play);
+    $('#playerName').textContent = b.dataset.play;
+    $('#player').play().catch(() => {});
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+}
+
+// ---- gerar ----
+const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function weekdaysBetween(a, b){
+  let n = 0; const d = new Date(a + 'T12:00:00'), e = new Date(b + 'T12:00:00');
+  if (d > e) return weekdaysBetween(b, a);
+  const on = (status && status.days && status.days.length) ? status.days : DOW.slice(1, 6);
+  for (; d <= e; d.setDate(d.getDate() + 1)) { if (on.includes(DOW[d.getDay()])) n++; }
+  return n;
+}
+function estimate(){
+  const f = $('#mkFrom').value, t = $('#mkTo').value;
+  if (!f || !t || !status) { $('#mkEstimate').textContent = ''; return; }
+  const nDays = weekdaysBetween(f, t);
+  const photos = Math.floor(nDays * status.expectedPerDay / +$('#mkStep').value);
+  const secs = Math.round(photos / +$('#mkFps').value);
+  const dur = secs >= 60 ? `${Math.floor(secs/60)} min ${secs%60} s` : `${secs} s`;
+  $('#mkEstimate').textContent = `Estimativa: ${nDays} dia(s) com captura, cerca de ${photos.toLocaleString('pt-BR')} fotos, v\u00eddeo de ~${dur}.`;
+}
+['#mkFrom','#mkTo','#mkFps','#mkStep'].forEach(s => $(s).addEventListener('input', estimate));
+$('#mkGo').onclick = async () => {
+  const f = $('#mkFrom').value, t = $('#mkTo').value || f;
+  if (!f) { $('#mkMsg').textContent = 'Escolha a data inicial.'; return; }
+  $('#mkGo').disabled = true; $('#mkMsg').textContent = 'Enviando\u2026';
+  try {
+    await api(`/api/generate?from=${f}&to=${t}&fps=${$('#mkFps').value}&step=${$('#mkStep').value}`, {method:'POST'});
+    $('#mkMsg').textContent = 'Pedido enviado. Acompanhe abaixo; quando terminar, o v\u00eddeo aparece na aba V\u00eddeos.';
+    loadJobs();
+  } catch(e) { $('#mkMsg').textContent = e.message; }
+  finally { $('#mkGo').disabled = false; }
+};
+const stateTxt = {queued:'na fila', running:'gerando', done:'pronto', error:'erro'};
+let jobTimer = null;
+async function loadJobs(){
+  const jobs = await api('/api/jobs');
+  $('#jobRows').innerHTML = jobs.length ? jobs.map(j => `<tr>
+    <td>${fmtDay(j.from)}${j.to !== j.from ? ' a ' + fmtDay(j.to) : ''} <span class="muted">(${j.fps} fps${j.step > 1 ? ', 1 a cada ' + j.step : ''})</span></td>
+    <td class="state-${esc(j.state)}">${stateTxt[j.state] || esc(j.state)}: ${esc(j.message)}</td>
+    <td class="muted">${esc(j.updated)}</td></tr>`).join('')
+    : `<tr><td colspan="3" class="muted">Nenhum pedido ainda.</td></tr>`;
+  clearTimeout(jobTimer);
+  if (jobs.some(j => j.state === 'running' || j.state === 'queued')) jobTimer = setTimeout(loadJobs, 3000);
+}
+
+// ---- in\u00edcio ----
+(async () => {
+  const today = new Date(); const iso = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $('#mkFrom').value = iso; $('#mkTo').value = iso;
+  await loadStatus();
+  setInterval(loadStatus, 20000);
+  let t = 'live'; try { t = localStorage.getItem('tl-tab') || 'live'; } catch(e) {}
+  showTab(t);
+})();
+</script>
+</body>
+</html>
