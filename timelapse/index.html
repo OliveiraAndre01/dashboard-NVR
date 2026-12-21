@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time-lapse e transmissão ao vivo · Resumo do sistema</title>
+<style>
+:root{color-scheme:light;--azul:#0337C1;--tx:#1a1d29;--mu:#5b6275;--bd:#dfe3ee;--bg:#f5f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--tx);background:#fff;line-height:1.55}
+.hero{background:linear-gradient(135deg,#00143f,#0337C1);border-bottom:8px solid var(--azul);color:#fff;padding:56px 6vw 36px}
+.hero small{letter-spacing:.12em;font-weight:600;opacity:.85}.hero h1{margin:6px 0 4px;font-size:clamp(24px,3.2vw,38px);line-height:1.2}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:22px;padding:10px 6vw;flex-wrap:wrap}
+nav b{color:var(--azul);font-size:15px;letter-spacing:.04em}nav a{color:var(--mu);text-decoration:none;font-size:14px}nav a:hover{color:var(--azul)}
+main{max-width:1180px;margin:0 auto;padding:10px 24px 60px}h2{color:var(--azul);margin-top:44px}
+section[id]{scroll-margin-top:60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--bg);border-radius:10px;padding:16px 18px}.kpi b{display:block;font-size:26px;color:var(--azul)}.kpi span{color:var(--mu);font-size:14px}
+dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px}dt{color:var(--mu)}dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--azul);color:#fff;text-align:left;padding:8px}
+td{padding:7px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+code{background:var(--bg);padding:1px 6px;border-radius:4px;font-size:13px}
+.obs{font-size:14px;background:#fff8e1;padding:8px 12px;border-radius:6px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+@media (max-width:760px){dl{grid-template-columns:1fr}}
+@media print{nav{display:none}.hero{padding:30px 6vw}}
+</style></head><body>
+
+<div class="hero"><small>RESUMO TÉCNICO</small><h1>Time-lapse e transmissão ao vivo no YouTube</h1>
+<div>Servidor 10.65.40.202 · pasta C:\Timelapse · situação em 21/12/2026: em produção</div></div>
+
+<nav><b>TIME-LAPSE</b><a href="#resumo">Resumo</a><a href="#servicos">Serviços</a><a href="#portas">Portas</a><a href="#recursos">Recursos</a><a href="#arquivos">Onde olhar</a></nav>
+
+<main>
+<section id="resumo"><div class="kpis">
+<div class="kpi"><b>2</b><span>câmeras (time-lapse e ao vivo)</span></div>
+<div class="kpi"><b>3</b><span>serviços do Windows</span></div>
+<div class="kpi"><b>~8%</b><span>CPU do servidor</span></div>
+<div class="kpi"><b>~550 MB</b><span>memória RAM</span></div>
+<div class="kpi"><b>~4 Mbit/s</b><span>upload para o YouTube</span></div>
+<div class="kpi"><b>~50 MB/dia</b><span>disco (fotos)</span></div>
+</div>
+<h2>Identificação</h2>
+<dl><dt>Servidor</dt><dd>10.65.40.202 (Windows, 24 núcleos lógicos)</dd>
+<dt>Câmera do time-lapse</dt><dd>10.65.40.251 · Hikvision DS-2CD3666G2T (varifocal, 6 MP)</dd>
+<dt>Câmera do ao vivo</dt><dd>10.65.40.252 · Hikvision DS-2DE4215IW-DE (speed dome), canal 101</dd>
+<dt>Software</dt><dd>FFmpeg + scripts PowerShell, serviços via NSSM</dd>
+<dt>Transmissão</dt><dd>YouTube Live, visibilidade "não listado", 24 h por dia</dd></dl></section>
+
+<section id="servicos"><h2>Serviços e tarefas</h2>
+<p>Todos iniciam com o Windows e reiniciam sozinhos em caso de falha.</p>
+<table><tr><th>Nome</th><th>Tipo</th><th>Câmera</th><th>Função</th></tr>
+<tr><td>TimelapseCapture</td><td>Serviço</td><td>.251</td><td>1 foto JPEG a cada 20 min, das 08:00 às 18:00, todos os dias. Da mesma conexão gera o ao vivo 720p da página web.</td></tr>
+<tr><td>TimelapseWeb</td><td>Serviço</td><td>.251</td><td>Página web interna: time-lapse, vídeos gerados e ao vivo da .251.</td></tr>
+<tr><td>TimelapseYouTube</td><td>Serviço</td><td>.252</td><td>Converte o vídeo (H.265) para H.264 1080p30 e envia ao YouTube Live 24 h por dia.</td></tr>
+<tr><td>TimelapseDaily</td><td>Tarefa agendada</td><td>–</td><td>Gera o vídeo do dia às 18:15.</td></tr>
+<tr><td>TimelapseCleanup</td><td>Tarefa agendada</td><td>–</td><td>Às 19:00, apaga fotos com mais de 90 dias ou acima de 300 GB.</td></tr>
+</table></section>
+
+<section id="portas"><h2>Portas de rede</h2>
+<table><tr><th>Porta</th><th>Sentido</th><th>Destino</th><th>Uso</th></tr>
+<tr><td>TCP 554</td><td>Saída</td><td>10.65.40.251 e 10.65.40.252</td><td>RTSP, 1 conexão por câmera</td></tr>
+<tr><td>TCP 8080</td><td>Entrada</td><td>Servidor</td><td>Página web interna (regra de firewall "Timelapse Web")</td></tr>
+<tr><td>TCP 443</td><td>Saída</td><td>a.rtmps.youtube.com</td><td>Envio ao YouTube (RTMPS, criptografado)</td></tr>
+</table>
+<p class="obs">A porta 1935 (RTMP sem criptografia) não é usada; está bloqueada na rede da empresa.</p></section>
+
+<section id="recursos"><h2>Recursos utilizados</h2>
+<table><tr><th>Recurso</th><th>Consumo</th><th>Observação</th></tr>
+<tr><td>CPU</td><td>~8% do servidor</td><td>Medido em 21/12/2026 às 11:26 (dois processos FFmpeg: 4,9% + 3,2%).</td></tr>
+<tr><td>Memória RAM</td><td>~550 MB</td><td>209 MB + 336 MB.</td></tr>
+<tr><td>Internet (upload)</td><td>~4 Mbit/s contínuos</td><td>Cerca de 43 GB por dia, só para o YouTube. A página web usa apenas a rede interna.</td></tr>
+<tr><td>Disco</td><td>~50 MB/dia</td><td>~1,6 MB por foto × 30 fotos por dia; cerca de 4,5 GB em 90 dias (limite de 300 GB). Vídeos gerados não são apagados automaticamente.</td></tr>
+</table></section>
+
+<section id="arquivos"><h2>Onde olhar</h2>
+<dl><dt>Configuração</dt><dd><code>C:\Timelapse\scripts\config.ps1</code> (contém a senha das câmeras e a chave do YouTube: não compartilhar)</dd>
+<dt>Logs</dt><dd><code>C:\Timelapse\logs\</code> (<code>capture.log</code>, <code>youtube.log</code>, <code>cleanup.log</code>)</dd>
+<dt>Fotos</dt><dd><code>C:\Timelapse\frames\AAAA-MM-DD\</code></dd>
+<dt>Vídeos</dt><dd><code>C:\Timelapse\videos\</code></dd>
+<dt>Scripts e guia</dt><dd>Pasta <code>timelapse/</code> deste repositório (<code>scripts/</code>, <code>LEIA-ME-instalacao.md</code>)</dd></dl></section>
+</main>
+<footer>Elaborado por André Oliveira de Andrade · 21/12/2026</footer>
+</body></html>
