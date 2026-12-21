@@ -8,7 +8,7 @@ Todos são serviços do Windows (NSSM), com início automático e reinício sozi
 | Serviço | Câmera | O que faz |
 |---|---|---|
 | TimelapseCapture | 10.65.40.251 (Hikvision DS-2CD3666G2T, 6 MP) | 1 foto JPEG a cada 20 min, 08:00–18:00, todos os dias, em `frames\`. Da mesma conexão gera o ao vivo 720p da página web. |
-| TimelapseWeb | – | Página web: time-lapse, vídeos gerados e ao vivo da .251. |
+| TimelapseWeb | 10.65.40.251 (imagens vindas da captura) | Página web: time-lapse, vídeos gerados e ao vivo da .251. |
 | TimelapseYouTube | 10.65.40.252 (Hikvision DS-2DE4215IW-DE, canal 101) | Converte para H.264 1080p30 e envia ao YouTube Live (não listado) 24 h por dia. |
 
 Tarefas agendadas: **TimelapseDaily** (vídeo do dia, 18:15) e **TimelapseCleanup** (19:00; apaga fotos com mais de 90 dias ou acima de 300 GB).
